@@ -1662,7 +1662,7 @@ const quizModes = [
   { id: "setA", title: "Set A", meta: "25 questions", desc: "Original Set A with corrected answer-key contradictions.", build: () => shuffle([...setA]) },
   { id: "setB", title: "Set B", meta: "25 questions", desc: "Original Set B with corrected answer-key contradictions.", build: () => shuffle([...setB]) },
   { id: "combined", title: "Combined", meta: "50 questions", desc: "Set A and Set B together in one randomized quiz.", build: () => shuffle([...setA, ...setB]) },
-  { id: "week3", title: "Week 3", meta: "15 questions", desc: "Processes, threads, concurrency, primitives, deadlock, and livelock.", build: () => shuffle([...week3]) },
+  { id: "week3", title: "Week 3", meta: "15 questions", desc: "Processes, threads, concurrency, primitives, deadlock, and livelock.", build: () => buildWeek3Quiz(week3) },
   { id: "full50", title: "Full Review 50", meta: "50 questions", desc: "Randomized 50-question exam from Set A, Set B, and Week 3.", build: buildFull50 }
 ];
 
@@ -1690,8 +1690,24 @@ function shuffle(items) {
   return copy;
 }
 
+function shuffleOptionsWithAnswerSlot(item, answerSlot) {
+  const correct = item.opts[item.ans];
+  const wrongs = shuffle(item.opts.filter((_, index) => index !== item.ans));
+  const opts = [];
+  for (let index = 0; index < item.opts.length; index++) {
+    opts.push(index === answerSlot ? correct : wrongs.shift());
+  }
+  return { ...item, opts, ans: answerSlot };
+}
+
+function buildWeek3Quiz(items) {
+  const answerSlots = shuffle(items.map((_, index) => index % 4));
+  const questions = items.map((item, index) => shuffleOptionsWithAnswerSlot(item, answerSlots[index]));
+  return shuffle(questions);
+}
+
 function buildFull50() {
-  const guaranteedWeek3 = shuffle([...week3]).slice(0, 10);
+  const guaranteedWeek3 = buildWeek3Quiz(week3).slice(0, 10);
   const base = shuffle([...setA, ...setB]).slice(0, 40);
   return shuffle([...base, ...guaranteedWeek3]);
 }
