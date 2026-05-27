@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel & Distributed Computing Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0b0b0b;
+    --paper: #fbfbf8;
+    --panel: #ffffff;
+    --line: #e5e2dc;
+    --line-strong: #c9c4ba;
+    --muted: #6d6a63;
+    --muted-2: #9a958a;
+    --soft: #f3f0ea;
+    --soft-2: #ece8df;
+    --good: #17633a;
+    --bad: #9b2f2f;
+    --amber: #775c18;
+    --blue: #1f4d70;
+    --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    --radius: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  button, input, select { font: inherit; }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+    min-height: 100vh;
+    min-width: 0;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--ink);
+    min-width: 0;
+  }
+
+  .brand {
+    padding: 28px 22px 22px;
+    border-bottom: 1px solid #272727;
+  }
+
+  .brand-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+    margin-bottom: 10px;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+    line-height: 1.12;
+    font-weight: 500;
+    letter-spacing: -.02em;
+  }
+
+  .brand p {
+    color: #898989;
+    font-size: 12px;
+    line-height: 1.45;
+    margin-top: 10px;
+  }
+
+  .nav {
+    padding: 12px 0;
+    overflow-y: auto;
+  }
+
+  .nav-btn {
+    width: 100%;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: transparent;
+    color: #9a9a9a;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 8px;
+    align-items: center;
+    text-align: left;
+    padding: 11px 22px 11px 20px;
+    transition: background .16s ease, color .16s ease, border-color .16s ease;
+  }
+
+  .nav-btn:hover,
+  .nav-btn.active {
+    background: #151515;
+    color: var(--paper);
+    border-left-color: var(--paper);
+  }
+
+  .nav-num {
+    color: #555;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  .nav-label {
+    font-size: 13px;
+    letter-spacing: .01em;
+  }
+
+  .sidebar-meta {
+    margin-top: auto;
+    padding: 18px 22px 22px;
+    color: #666;
+    border-top: 1px solid #272727;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  main {
+    width: min(1180px, 100%);
+    padding: 42px clamp(20px, 4vw, 56px) 72px;
+    min-width: 0;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .page-head {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 26px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .page-title {
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: .98;
+    font-weight: 300;
+    letter-spacing: -.04em;
+    max-width: 820px;
+  }
+
+  .page-sub {
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 760px;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
+    gap: 10px;
+    margin: 24px 0 34px;
+  }
+
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    min-height: 92px;
+    padding: 15px;
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .stat-value {
+    font-size: 31px;
+    line-height: 1;
+    font-weight: 300;
+    letter-spacing: -.04em;
+    margin-top: 13px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    margin: 34px 0 13px;
+  }
+
+  .section-title::after {
+    content: "";
+    height: 1px;
+    background: var(--line);
+    flex: 1;
+  }
+
+  .grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+    min-width: 0;
+  }
+
+  .card.compact {
+    padding: 14px 16px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  .card h3 {
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    margin-bottom: 7px;
+  }
+
+  .card p,
+  .card li {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.62;
+  }
+
+  .card strong,
+  .study-copy strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .pill {
+    border: 1px solid var(--line);
+    background: var(--soft);
+    border-radius: 999px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 4px 9px;
+  }
+
+  .table-wrap {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: auto;
+    margin-bottom: 14px;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 680px;
+    font-size: 13px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--soft);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { color: var(--ink); font-weight: 500; }
+
+  .diagram {
+    display: grid;
+    gap: 10px;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .flow-box {
+    min-height: 76px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--soft);
+    padding: 13px;
+  }
+
+  .flow-box b {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  .flow-box span {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .arrow {
+    color: var(--muted-2);
+    font-family: var(--font-mono);
+    font-size: 18px;
+  }
+
+  .matrix {
+    display: grid;
+    grid-template-columns: 120px repeat(2, 1fr);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--panel);
+  }
+
+  .matrix > div {
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    min-height: 84px;
+    padding: 12px;
+  }
+
+  .matrix > div:nth-child(3n) { border-right: 0; }
+  .matrix > div:nth-last-child(-n+3) { border-bottom: 0; }
+
+  .matrix-head {
+    background: var(--soft);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .matrix-cell b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  .matrix-cell span {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .tools-row {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .search {
+    flex: 1 1 260px;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0 13px;
+    background: var(--panel);
+    color: var(--ink);
+    outline: 0;
+  }
+
+  .search:focus {
+    border-color: var(--ink);
+  }
+
+  .chip {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 12px;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+
+  .chip:hover,
+  .chip.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .gloss-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .gloss-entry {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+  }
+
+  .gloss-top {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+
+  .gloss-term {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .gloss-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+
+  .gloss-tag {
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    padding: 2px 6px;
+    text-transform: uppercase;
+  }
+
+  .gloss-def {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .study-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+
+  .study-card {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+  }
+
+  .study-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .study-copy h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .study-copy p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .study-list {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .study-list li {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  .study-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .68em;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--ink);
+  }
+
+  .flash-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .flash-card {
+    min-height: 290px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(24px, 6vw, 54px);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color .15s ease, background .15s ease;
+  }
+
+  .flash-card:hover {
+    border-color: var(--ink);
+  }
+
+  .flash-inner {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+
+  .flash-label {
+    font-family: var(--font-mono);
+    color: var(--muted-2);
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .flash-front {
+    font-size: clamp(26px, 5vw, 46px);
+    line-height: 1.02;
+    font-weight: 300;
+    letter-spacing: -.04em;
+  }
+
+  .flash-back {
+    color: var(--muted);
+    max-width: 680px;
+    font-size: 17px;
+    line-height: 1.6;
+    display: none;
+  }
+
+  .flash-side {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px;
+  }
+
+  .flash-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .counter {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    margin-top: 12px;
+  }
+
+  .btn {
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0 14px;
+    font-size: 13px;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+
+  .btn:hover {
+    background: var(--soft);
+    border-color: var(--line-strong);
+  }
+
+  .btn.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn.primary:hover {
+    background: #2b2b2b;
+  }
+
+  .btn:disabled {
+    cursor: default;
+    opacity: .55;
+  }
+
+  .quiz-modes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 16px 0 20px;
+  }
+
+  .mode-card {
+    text-align: left;
+    min-height: 118px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .mode-card:hover,
+  .mode-card.active {
+    border-color: var(--ink);
+    background: var(--soft);
+  }
+
+  .mode-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mode-meta {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    margin-top: 5px;
+  }
+
+  .mode-desc {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+    margin-top: 12px;
+  }
+
+  .quiz-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+
+  .quiz-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--ink);
+    transition: width .25s ease;
+  }
+
+  .quiz-meta {
+    white-space: nowrap;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  .question {
+    font-size: clamp(18px, 3vw, 25px);
+    line-height: 1.32;
+    letter-spacing: -.02em;
+    font-weight: 400;
+    margin-bottom: 18px;
+  }
+
+  .options {
+    display: grid;
+    gap: 9px;
+  }
+
+  .option {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--ink);
+    cursor: pointer;
+    padding: 13px 14px;
+    text-align: left;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    transition: background .15s ease, border-color .15s ease;
+  }
+
+  .option:hover:not(:disabled) {
+    background: var(--soft);
+    border-color: var(--ink);
+  }
+
+  .option:disabled {
+    cursor: default;
+  }
+
+  .option.correct {
+    background: #e7f1ea;
+    border-color: var(--good);
+    color: var(--good);
+  }
+
+  .option.wrong {
+    background: #f4eaea;
+    border-color: var(--bad);
+    color: var(--bad);
+  }
+
+  .letter {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.8;
+    color: var(--muted-2);
+  }
+
+  .option.correct .letter,
+  .option.wrong .letter {
+    color: currentColor;
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 15px;
+    padding: 13px 15px;
+    border-radius: var(--radius);
+    border-left: 3px solid var(--ink);
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .feedback b {
+    color: var(--ink);
+  }
+
+  .quiz-actions {
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .score {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+
+  .result {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: clamp(28px, 6vw, 52px);
+    text-align: center;
+  }
+
+  .result-num {
+    font-size: clamp(40px, 8vw, 76px);
+    line-height: .95;
+    font-weight: 300;
+    letter-spacing: -.05em;
+  }
+
+  .result-msg {
+    color: var(--muted);
+    margin: 14px auto 24px;
+    max-width: 560px;
+  }
+
+  .review-list {
+    text-align: left;
+    display: grid;
+    gap: 9px;
+    margin: 22px 0 0;
+  }
+
+  .review-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    background: var(--soft);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .review-item b {
+    color: var(--ink);
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 1040px) {
+    .shell { grid-template-columns: 1fr; }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: auto;
+      z-index: 20;
+      border-right: 0;
+      border-bottom: 1px solid #272727;
+      width: 100%;
+      max-width: 100vw;
+      overflow: hidden;
+    }
+
+    .brand {
+      padding: 14px 16px 10px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .brand-kicker,
+    .brand p,
+    .sidebar-meta {
+      display: none;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      line-height: 1.15;
+    }
+
+    .nav {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 0 10px 10px;
+      scrollbar-width: none;
+      max-width: 100vw;
+      min-width: 0;
+    }
+
+    .nav::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      width: auto;
+      border-left: 0;
+      border-bottom: 2px solid transparent;
+      grid-template-columns: auto;
+      padding: 9px 11px;
+      white-space: nowrap;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      border-left-color: transparent;
+      border-bottom-color: var(--paper);
+    }
+
+    .nav-num { display: none; }
+
+    main {
+      padding-top: 28px;
+    }
+
+    .stats-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .quiz-modes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .flash-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 760px) {
+    body { font-size: 14px; }
+
+    main {
+      padding: 22px 14px 44px;
+    }
+
+    .page-head {
+      margin-bottom: 20px;
+    }
+
+    .page-title {
+      letter-spacing: -.03em;
+    }
+
+    .stats-row,
+    .grid.two,
+    .grid.three,
+    .quiz-modes {
+      grid-template-columns: 1fr;
+    }
+
+    .stat {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .stat-value { margin-top: 0; font-size: 29px; }
+
+    .flow {
+      grid-template-columns: 1fr;
+    }
+
+    .arrow {
+      transform: rotate(90deg);
+      justify-self: center;
+    }
+
+    .matrix {
+      grid-template-columns: 86px repeat(2, minmax(0, 1fr));
+    }
+
+    .matrix > div {
+      padding: 10px;
+      min-height: 78px;
+    }
+
+    .matrix-cell b { font-size: 13px; }
+    .matrix-cell span { font-size: 11px; }
+
+    .gloss-top {
+      display: grid;
+    }
+
+    .gloss-tags {
+      justify-content: flex-start;
+    }
+
+    .study-card {
+      grid-template-columns: 1fr;
+    }
+
+    .study-num {
+      width: 28px;
+      height: 28px;
+    }
+
+    .quiz-panel {
+      padding: 16px;
+    }
+
+    .quiz-topline,
+    .quiz-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: stretch;
+    }
+
+    .quiz-meta {
+      white-space: normal;
+    }
+
+    .option {
+      grid-template-columns: 22px minmax(0, 1fr);
+      padding: 12px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <div class="brand-kicker">CS Reviewer</div>
+        <h1>Parallel & Distributed Computing</h1>
+        <p>Complete reviewer from your notes, Week 3 material, and the architecture document.</p>
+      </div>
+    </div>
+    <nav class="nav" aria-label="Main navigation" id="main-nav"></nav>
+    <div class="sidebar-meta">PDC reviewer<br>Study. Drill. Repeat.</div>
+  </aside>
+
+  <main>
+    <section class="section active" id="section-overview">
+      <div class="page-head">
+        <div class="eyebrow">Reviewer Map</div>
+        <h2 class="page-title">Everything you need to know, organized for recall.</h2>
+        <p class="page-sub">Start with the big picture, then use Compare, Study Guide, Glossary, Flashcards, and Quiz modes to reinforce the material.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><div class="stat-label">quiz modes</div><div class="stat-value">5</div></div>
+        <div class="stat"><div class="stat-label">set A</div><div class="stat-value">25</div></div>
+        <div class="stat"><div class="stat-label">set B</div><div class="stat-value">25</div></div>
+        <div class="stat"><div class="stat-label">week 3 drill</div><div class="stat-value">15</div></div>
+        <div class="stat"><div class="stat-label">glossary</div><div class="stat-value" id="stat-gloss">0</div></div>
+      </div>
+
+      <h3 class="section-title">Core Concepts</h3>
+      <div class="grid two">
+        <article class="card">
+          <div class="tag">Parallel Computing</div>
+          <h3>Multiple compute resources work at the same time.</h3>
+          <p>A problem is broken into discrete parts that can be solved concurrently. Each part becomes instructions that run simultaneously on different processors, cores, GPUs, or nodes. The goal is to reduce wall-clock execution time.</p>
+          <div class="pill-row"><span class="pill">same machine or cluster</span><span class="pill">speedup</span><span class="pill">coordination required</span></div>
+        </article>
+        <article class="card">
+          <div class="tag">Distributed Computing</div>
+          <h3>Independent nodes collaborate across a network.</h3>
+          <p>Each node has its own memory and communicates with other nodes using messages, RPC, distributed storage, or service requests. It is built for scalability, fault tolerance, large data, and networked applications.</p>
+          <div class="pill-row"><span class="pill">multiple machines</span><span class="pill">message passing</span><span class="pill">fault tolerant</span></div>
+        </article>
+      </div>
+
+      <h3 class="section-title">How The Pieces Connect</h3>
+      <div class="card diagram">
+        <p>Most exam questions ask you to classify a system, explain the tradeoff, or identify the correct synchronization or communication technique.</p>
+        <div class="flow" aria-label="Parallel and distributed computing flow">
+          <div class="flow-box"><b>Problem</b><span>Large computation, large data, or many simultaneous requests.</span></div>
+          <div class="arrow">-&gt;</div>
+          <div class="flow-box"><b>Decomposition</b><span>Split by task, data partition, pipeline stage, or service role.</span></div>
+          <div class="arrow">-&gt;</div>
+          <div class="flow-box"><b>Coordination</b><span>Use shared memory, messages, locks, barriers, queues, RPC, or cloud services.</span></div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Must-Recognize Architectures</h3>
+      <div class="grid three" id="overview-architecture"></div>
+    </section>
+
+    <section class="section" id="section-compare">
+      <div class="page-head">
+        <div class="eyebrow">Side By Side</div>
+        <h2 class="page-title">The comparisons that usually become exam items.</h2>
+        <p class="page-sub">Use this section for quick contrast: memory model, coordination responsibility, scaling limits, and where each model fits.</p>
+      </div>
+
+      <h3 class="section-title">Parallel vs Distributed</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Parallel Computing</th><th>Distributed Computing</th></tr></thead>
+          <tbody>
+            <tr><td>Basic idea</td><td>Multiple processors or cores execute parts of a task simultaneously.</td><td>Multiple independent computers work together over a network.</td></tr>
+            <tr><td>Typical scope</td><td>Often one machine with many cores, though clusters can also be parallel systems.</td><td>Multiple machines, services, nodes, or data centers.</td></tr>
+            <tr><td>Memory</td><td>Often shared memory or tightly coordinated local memory.</td><td>Each node has its own local memory; data moves through communication.</td></tr>
+            <tr><td>Primary goal</td><td>Reduce execution time for computation-heavy work.</td><td>Scale capacity, availability, data storage, and large workloads.</td></tr>
+            <tr><td>Examples</td><td>Multicore CPUs, GPUs, OpenMP threads, supercomputer kernels.</td><td>Cloud systems, Hadoop clusters, distributed databases, client-server apps.</td></tr>
+            <tr><td>Common risk</td><td>Race conditions, synchronization overhead, memory contention.</td><td>Latency, node failures, consistency, distributed data management.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-title">Shared Memory vs Message Passing</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>Shared Memory</th><th>Message Passing</th></tr></thead>
+          <tbody>
+            <tr><td>Communication</td><td>Processes or threads read and write a common memory region.</td><td>Processes send and receive messages through communication links.</td></tr>
+            <tr><td>Address space</td><td>Common or shared logical address space.</td><td>Separate address spaces; no shared memory is assumed.</td></tr>
+            <tr><td>Best fit</td><td>Same-machine, low-latency, large-data exchange.</td><td>Distributed systems, remote nodes, small or structured data exchange.</td></tr>
+            <tr><td>Speed</td><td>Usually faster because data can be exchanged directly after setup.</td><td>Usually slower because messages often go through kernel/system calls or network layers.</td></tr>
+            <tr><td>Developer responsibility</td><td>Explicit synchronization to prevent race conditions and simultaneous writes.</td><td>Explicit send/receive matching, message format, ordering, and communication logic.</td></tr>
+            <tr><td>Conflict risk</td><td>Higher if shared data is not protected by locks, semaphores, or other primitives.</td><td>Lower for memory conflicts because processes do not share an address space.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-title">Flynn Taxonomy</h3>
+      <div class="matrix" aria-label="Flynn taxonomy matrix">
+        <div class="matrix-head">Streams</div>
+        <div class="matrix-head">Single Data</div>
+        <div class="matrix-head">Multiple Data</div>
+        <div class="matrix-head">Single Instruction</div>
+        <div class="matrix-cell"><b>SISD</b><span>Classic serial machine: one instruction stream acts on one data stream.</span></div>
+        <div class="matrix-cell"><b>SIMD</b><span>Same instruction applied to many data items, common in GPUs and image operations.</span></div>
+        <div class="matrix-head">Multiple Instruction</div>
+        <div class="matrix-cell"><b>MISD</b><span>Different instruction streams operate on the same data stream; rare in practice.</span></div>
+        <div class="matrix-cell"><b>MIMD</b><span>Different processors run different instructions on different data; common in modern multicore and clusters.</span></div>
+      </div>
+
+      <h3 class="section-title">Benefits And Challenges</h3>
+      <div class="grid two">
+        <article class="card">
+          <div class="tag">Benefits</div>
+          <ul class="study-list">
+            <li>Improved performance and shorter execution time.</li>
+            <li>Scalability by adding processors, cores, nodes, or cloud resources.</li>
+            <li>Fault tolerance in distributed architectures when some nodes fail.</li>
+            <li>Cost-effective use of commodity multicore hardware, clusters, and GPUs.</li>
+            <li>Big data processing through partitioning and parallel analysis.</li>
+            <li>Flexible cloud resource allocation based on demand.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="tag">Challenges</div>
+          <ul class="study-list">
+            <li>Programming complexity in design, debugging, tuning, and maintenance.</li>
+            <li>Communication overhead, network latency, and bandwidth limits.</li>
+            <li>Synchronization problems such as race conditions, deadlocks, and livelocks.</li>
+            <li>Load balancing so all processors or nodes stay busy.</li>
+            <li>Distributed data consistency, availability, replication, and failure management.</li>
+            <li>Scalability limits caused by memory contention, cache coherency traffic, or network bottlenecks.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="section-study">
+      <div class="page-head">
+        <div class="eyebrow">Study Guide</div>
+        <h2 class="page-title">A complete checklist for the reviewer and exam.</h2>
+        <p class="page-sub">This section collects the important points from your sources, including the Week 3 topics on processes, threads, concurrency, synchronization, and communication primitives.</p>
+      </div>
+      <div class="study-nav" id="study-nav"></div>
+      <div id="study-list"></div>
+    </section>
+
+    <section class="section" id="section-glossary">
+      <div class="page-head">
+        <div class="eyebrow">Definitions</div>
+        <h2 class="page-title">Glossary for every major term in the sources.</h2>
+        <p class="page-sub">Filter by category or search for a term. These definitions are also used by the flashcards.</p>
+      </div>
+      <div class="tools-row">
+        <input class="search" id="gloss-search" type="search" placeholder="Search terms, definitions, or tags">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="core">Core</button>
+        <button class="chip" data-filter="architecture">Architecture</button>
+        <button class="chip" data-filter="taxonomy">Taxonomy</button>
+        <button class="chip" data-filter="performance">Performance</button>
+        <button class="chip" data-filter="ipc">IPC</button>
+        <button class="chip" data-filter="week3">Week 3</button>
+      </div>
+      <div class="gloss-list" id="gloss-list"></div>
+    </section>
+
+    <section class="section" id="section-flashcards">
+      <div class="page-head">
+        <div class="eyebrow">Recall Drill</div>
+        <h2 class="page-title">Flashcards from the glossary.</h2>
+        <p class="page-sub">Use this when you want fast definition recall before taking the quiz.</p>
+      </div>
+      <div class="flash-layout">
+        <div class="flash-card" id="flash-card" tabindex="0" role="button" aria-label="Flip flashcard">
+          <div class="flash-inner">
+            <div class="flash-label" id="flash-label">term</div>
+            <div class="flash-front" id="flash-front"></div>
+            <div class="flash-back" id="flash-back"></div>
+          </div>
+        </div>
+        <aside class="flash-side">
+          <div class="tag">Controls</div>
+          <p>Filter flashcards using the same glossary categories, then move through the deck.</p>
+          <div class="tools-row" style="margin: 14px 0 0;">
+            <button class="chip active flash-filter" data-filter="all">All</button>
+            <button class="chip flash-filter" data-filter="week3">Week 3</button>
+            <button class="chip flash-filter" data-filter="taxonomy">Taxonomy</button>
+            <button class="chip flash-filter" data-filter="performance">Performance</button>
+          </div>
+          <div class="flash-controls">
+            <button class="btn" id="flash-prev">Prev</button>
+            <button class="btn" id="flash-next">Next</button>
+          </div>
+          <button class="btn primary" id="flash-shuffle" style="width:100%; margin-top:8px;">Shuffle</button>
+          <div class="counter" id="flash-count"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="section-quiz">
+      <div class="page-head">
+        <div class="eyebrow">Quiz Center</div>
+        <h2 class="page-title">Set A, Set B, Combined, Week 3, and Full Review 50.</h2>
+        <p class="page-sub">Choose a mode first. The Full Review 50 pulls from Set A, Set B, and Week 3, so it tests the whole reviewer.</p>
+      </div>
+
+      <div class="quiz-modes" id="quiz-modes"></div>
+
+      <div class="quiz-panel" id="quiz-panel">
+        <div class="quiz-topline">
+          <div class="progress-track"><div class="progress-fill" id="quiz-progress"></div></div>
+          <div class="quiz-meta" id="quiz-meta">Choose a quiz mode</div>
+        </div>
+        <div class="question" id="quiz-question">Select a quiz mode above to begin.</div>
+        <div class="options" id="quiz-options"></div>
+        <div class="feedback" id="quiz-feedback"></div>
+        <div class="quiz-actions">
+          <div class="score" id="quiz-score">Score: 0</div>
+          <button class="btn primary" id="quiz-next" disabled>Start</button>
+        </div>
+      </div>
+
+      <div class="result" id="quiz-result">
+        <div class="result-num" id="result-num"></div>
+        <p class="result-msg" id="result-msg"></p>
+        <button class="btn primary" id="result-restart">Try Again</button>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const navItems = [
+  ["overview", "Overview"],
+  ["compare", "Compare"],
+  ["study", "Study Guide"],
+  ["glossary", "Glossary"],
+  ["flashcards", "Flashcards"],
+  ["quiz", "Quiz"]
+];
+
+const architectureCards = [
+  {
+    tag: "Shared Memory",
+    title: "SMP, UMA, NUMA",
+    body: "Processors access a common memory space. SMP gives equal access to resources; UMA gives uniform memory access time; NUMA access time varies by memory location."
+  },
+  {
+    tag: "Distributed Memory",
+    title: "Clusters and grids",
+    body: "Each node has local memory and communicates over a network. Cluster systems are tightly connected; grid systems span wider locations or organizations."
+  },
+  {
+    tag: "Hybrid",
+    title: "Distributed-shared memory",
+    body: "Combines local shared-memory machines with networked nodes. DSM physically distributes memory but provides the illusion of a shared address space."
+  },
+  {
+    tag: "Big Data",
+    title: "MapReduce and Hadoop",
+    body: "The Map phase processes chunks in parallel. The Reduce phase combines intermediate results. HDFS stores large datasets across distributed nodes."
+  },
+  {
+    tag: "Distributed Services",
+    title: "Client-server and cloud",
+    body: "Clients request services from servers. Cloud computing provides elastic, on-demand resources using distributed data centers."
+  },
+  {
+    tag: "Decentralized",
+    title: "Peer-to-peer",
+    body: "Every node can act as both client and server. There is no central authority controlling all communication."
+  }
+];
+
+const studySections = [
+  {
+    key: "foundations",
+    title: "Foundations: serial, parallel, and distributed",
+    body: "Serial computing executes instructions one after another on a single processor. Parallel computing splits a problem into parts that can run simultaneously. Distributed computing uses independent networked computers that coordinate through communication.",
+    points: [
+      "Parallel computing is mainly about doing work faster by using multiple compute resources.",
+      "Distributed computing is mainly about collaboration across nodes, scalability, availability, and large-scale data or services.",
+      "A problem is a good candidate for parallelism when it can be broken into independent or coordinated pieces that complete faster together than alone."
+    ]
+  },
+  {
+    key: "processes",
+    title: "Week 3: processes, threads, concurrency, and parallelism",
+    body: "A process is a running program with its own memory space. A thread is the smallest execution unit inside a process and shares that process memory. Concurrency manages many tasks at once; parallelism actually runs tasks at the same time.",
+    points: [
+      "Processes are isolated and stable but have higher context-switching overhead.",
+      "Threads are lighter and communicate easily through shared memory, but they require synchronization.",
+      "Concurrency can be achieved with multitasking, event loops, asynchronous I/O, or scheduling even on one core.",
+      "Parallelism requires multiple cores, processors, GPUs, or machines for true simultaneous execution."
+    ]
+  },
+  {
+    key: "ipc",
+    title: "IPC and communication models",
+    body: "Inter-process communication lets processes or threads exchange data and coordinate actions. Shared memory and message passing are the two central models in your notes.",
+    points: [
+      "Shared memory is fast because processes communicate through a common region after it is established.",
+      "Message passing uses send and receive operations; it is common in distributed systems and safer for separate address spaces.",
+      "Message passing can use fixed-size messages, which are easier for the system but harder for the programmer, or variable-size messages, which are more complex for the system but easier for programming.",
+      "Messages often contain a header identifying sender and receiver, a block of data, and process control information."
+    ]
+  },
+  {
+    key: "primitives",
+    title: "Week 3: synchronization and communication primitives",
+    body: "Synchronization primitives protect shared resources and coordinate timing. Communication primitives move information between threads, processes, or machines.",
+    points: [
+      "Locks and mutexes provide exclusive access so only one thread can use a resource at a time.",
+      "Semaphores use a counter to manage a limited number of resources.",
+      "Condition variables let threads wait until a specific condition becomes true.",
+      "Monitors wrap shared data and operations into a controlled synchronization abstraction.",
+      "Channels, message queues, shared memory, I/O primitives, and RPC are common communication primitives."
+    ]
+  },
+  {
+    key: "memory",
+    title: "Memory architectures",
+    body: "Memory architecture determines how processors access data and how much communication is required.",
+    points: [
+      "Shared memory gives a global address space, simpler data sharing, and fast local communication, but may not scale because memory traffic and cache coherency traffic increase.",
+      "Distributed memory scales memory with the number of processors and avoids global cache coherency, but the programmer must explicitly define communication.",
+      "UMA means all processors have roughly equal access time to memory.",
+      "NUMA means access time depends on whether memory is local or remote to the processor.",
+      "Hybrid distributed-shared memory uses shared memory inside nodes and network communication between nodes."
+    ]
+  },
+  {
+    key: "taxonomy",
+    title: "Flynn taxonomy",
+    body: "Flynn's taxonomy classifies computer architectures by instruction streams and data streams.",
+    points: [
+      "SISD: single instruction, single data. This is classic serial computing.",
+      "SIMD: single instruction, multiple data. The same operation is applied to many data elements, like GPUs processing pixels.",
+      "MISD: multiple instruction, single data. Rare, but possible in pipelines such as multiple filters over one signal.",
+      "MIMD: multiple instruction, multiple data. Common in multicore systems, clusters, grids, and modern supercomputers."
+    ]
+  },
+  {
+    key: "performance",
+    title: "Performance terms: speedup, efficiency, overhead, granularity",
+    body: "Performance questions usually ask why adding processors helps, why it stops helping, or how communication affects speed.",
+    points: [
+      "Observed speedup compares serial wall-clock time to parallel wall-clock time.",
+      "Efficiency measures how well processors are used: speedup divided by the number of processors.",
+      "Parallel overhead is time spent starting tasks, synchronizing, communicating, waiting, or terminating instead of doing useful computation.",
+      "Granularity is the ratio of computation to communication. Coarse-grained work has more computation between communication events; fine-grained work communicates frequently.",
+      "Latency is the delay to start communication. Bandwidth is the amount of data that can move per unit time."
+    ]
+  },
+  {
+    key: "distributed",
+    title: "Distributed architectures",
+    body: "Distributed systems use networked nodes to provide services, storage, computation, and resilience.",
+    points: [
+      "Client-server centralizes service logic in a server that responds to client requests.",
+      "Peer-to-peer systems allow every node to act as both client and server.",
+      "MapReduce splits input into chunks, maps them in parallel, and reduces intermediate results into a final output.",
+      "Distributed databases partition, replicate, and manage consistency across nodes.",
+      "Distributed file systems like GFS and HDFS store data across nodes for reliability and throughput.",
+      "Cloud computing abstracts data center hardware and lets users scale virtualized resources on demand."
+    ]
+  },
+  {
+    key: "models",
+    title: "Programming models and tools",
+    body: "Programming models abstract the hardware and define how programmers express parallelism.",
+    points: [
+      "Threads are a shared-memory model where one process has multiple lightweight execution paths.",
+      "Pthreads are a POSIX thread API; OpenMP uses compiler directives for shared-memory parallelism.",
+      "MPI is the de facto standard for message passing in distributed-memory systems.",
+      "Data parallel models apply the same operation across different partitions of a data structure.",
+      "Hybrid models often combine MPI between nodes with OpenMP threads or GPU kernels inside each node.",
+      "SPMD means all tasks run the same program on different data. MPMD means tasks may run different programs on different data."
+    ]
+  },
+  {
+    key: "pitfalls",
+    title: "Pitfalls: race conditions, deadlocks, data dependencies, load balance",
+    body: "Correctness and performance depend on coordination, especially when tasks share data or must wait for one another.",
+    points: [
+      "A race condition happens when timing affects results, often because multiple threads access shared data without synchronization.",
+      "A deadlock occurs when tasks wait forever for each other to release resources.",
+      "A livelock occurs when tasks keep reacting to each other but make no progress.",
+      "Data dependencies exist when the order of statements affects program results, making parallelization harder.",
+      "Load balancing distributes work evenly so processors do not sit idle while one slow task controls the total runtime."
+    ]
+  },
+  {
+    key: "exam",
+    title: "Likely exam prompts",
+    body: "Practice explaining not just the term, but the reason behind the choice.",
+    points: [
+      "Compare shared memory and message passing. When is each appropriate?",
+      "Explain SMP, UMA, NUMA, distributed memory, and hybrid memory architectures.",
+      "Classify systems using Flynn taxonomy and give examples of SISD, SIMD, MISD, and MIMD.",
+      "Explain MapReduce using Map and Reduce phases.",
+      "Describe why fine-grained tasks can suffer from communication overhead.",
+      "Explain how locks, semaphores, barriers, condition variables, channels, queues, and RPC support concurrency or distributed communication."
+    ]
+  }
+];
+
+const glossary = [
+  ["Parallel Computing", "The simultaneous use of multiple compute resources to solve a computational problem faster by dividing it into parts that can run concurrently.", ["core"]],
+  ["Distributed Computing", "A model where independent computers or nodes collaborate over a network, each with its own memory, to solve tasks or provide services.", ["core", "architecture"]],
+  ["Serial Computing", "Traditional execution where instructions run sequentially on a single processor and only one instruction executes at a given moment.", ["core"]],
+  ["Concurrency", "The ability to manage multiple tasks during the same time period, often by switching between them or using non-blocking execution.", ["week3", "core"]],
+  ["Parallelism", "The actual simultaneous execution of tasks using multiple cores, processors, GPUs, or machines.", ["week3", "core"]],
+  ["Process", "An instance of a running program with its own memory space, code, data, and system resources.", ["week3"]],
+  ["Thread", "The smallest unit of execution inside a process. Threads share the process memory and are lighter than separate processes.", ["week3"]],
+  ["Context Switching", "The operating system action of saving one execution context and loading another. It is usually heavier for processes than threads.", ["week3", "performance"]],
+  ["Inter-Process Communication (IPC)", "Mechanisms that let processes communicate and synchronize, including pipes, sockets, shared memory, message queues, and message passing.", ["ipc", "week3"]],
+  ["Shared Memory", "An IPC model and memory architecture where tasks communicate by reading and writing a common memory region or shared logical address space.", ["ipc", "architecture"]],
+  ["Message Passing", "A communication model where processes exchange messages using operations such as send and receive without sharing an address space.", ["ipc", "architecture"]],
+  ["send() and receive()", "The basic operations of message passing: one process transmits data and another process receives it through a communication link.", ["ipc"]],
+  ["Fixed-Size Message", "A message format with a fixed length. It is easier for system-level implementation but can make programming less flexible.", ["ipc"]],
+  ["Variable-Size Message", "A message format whose length can vary. It requires more system-level implementation but can simplify programming.", ["ipc"]],
+  ["Synchronization", "Coordination of tasks so shared resources are accessed safely and tasks reach required ordering points.", ["ipc", "performance", "week3"]],
+  ["Race Condition", "A bug where the result depends on timing, often because multiple threads or processors access shared data without proper synchronization.", ["ipc", "week3"]],
+  ["Deadlock", "A situation where two or more tasks are blocked forever waiting for resources held by each other.", ["week3", "ipc"]],
+  ["Livelock", "A situation where tasks are not blocked but keep responding to each other and fail to make progress.", ["week3", "ipc"]],
+  ["Lock / Mutex", "A synchronization primitive that allows only one thread or process to access a protected resource at a time.", ["week3", "ipc"]],
+  ["Semaphore", "A synchronization primitive with a counter that controls access to a limited number of resources.", ["week3", "ipc"]],
+  ["Condition Variable", "A synchronization primitive that lets threads wait until a condition becomes true and another thread signals it.", ["week3", "ipc"]],
+  ["Monitor", "A higher-level synchronization abstraction that encapsulates shared data and the procedures that operate on it.", ["week3", "ipc"]],
+  ["Event Wait Handle", "A signaling primitive where one thread waits for an event and another thread signals when a condition is met.", ["week3", "ipc"]],
+  ["Channel", "A communication primitive used to pass messages between threads or processes.", ["week3", "ipc"]],
+  ["Message Queue", "A communication primitive that lets processes or threads send messages asynchronously while preserving delivery order.", ["week3", "ipc"]],
+  ["Remote Procedure Call (RPC)", "A communication technique that lets a process invoke a procedure on another machine as if it were local.", ["week3", "ipc", "architecture"]],
+  ["Input / Output Primitives", "Operations such as send and receive used for communication between processes or threads.", ["week3", "ipc"]],
+  ["Shared Memory Architecture", "A hardware architecture where processors have access to common physical or logical memory.", ["architecture"]],
+  ["Distributed Memory Architecture", "A system where each processor or node has its own local memory and must communicate explicitly to access remote data.", ["architecture"]],
+  ["Hybrid Distributed-Shared Memory", "An architecture combining shared-memory nodes with distributed-memory communication between nodes.", ["architecture"]],
+  ["Distributed Shared Memory (DSM)", "A hybrid approach where memory is physically distributed, but software provides the illusion of a shared memory space.", ["architecture"]],
+  ["Symmetric Multiprocessing (SMP)", "A shared-memory architecture where multiple processors share one address space and have equal access to resources.", ["architecture"]],
+  ["Uniform Memory Access (UMA)", "A shared-memory design where all processors have roughly equal access time to any memory location.", ["architecture"]],
+  ["Cache-Coherent UMA (CC-UMA)", "A UMA system where hardware keeps processor caches consistent when shared memory is updated.", ["architecture"]],
+  ["Non-Uniform Memory Access (NUMA)", "A memory architecture where access time varies depending on whether memory is local or remote to the processor.", ["architecture"]],
+  ["Cache-Coherent NUMA (CC-NUMA)", "A NUMA system that maintains cache coherency even though memory access times are non-uniform.", ["architecture"]],
+  ["Cluster Computing", "A group of interconnected computers that work together as a single system, often for high-performance computing.", ["architecture"]],
+  ["Grid Computing", "A distributed architecture that extends clusters across wider areas, locations, or organizations for resource sharing.", ["architecture"]],
+  ["Client-Server Architecture", "A distributed model where clients request services and a centralized server or server cluster responds.", ["architecture"]],
+  ["Peer-to-Peer (P2P)", "A decentralized model where each node can act as both client and server without a central controller.", ["architecture"]],
+  ["MapReduce", "A distributed programming model where Map processes input chunks in parallel and Reduce combines intermediate results.", ["architecture"]],
+  ["Hadoop", "A big data ecosystem strongly associated with MapReduce and HDFS for distributed storage and processing.", ["architecture"]],
+  ["HDFS", "Hadoop Distributed File System, which stores large files across multiple nodes for reliability and throughput.", ["architecture"]],
+  ["GFS", "Google File System, a distributed file system designed for reliable storage across many commodity machines.", ["architecture"]],
+  ["Distributed Database", "A database whose data is partitioned, replicated, and managed across multiple nodes.", ["architecture"]],
+  ["Cloud Computing", "On-demand access to virtualized computing resources over the internet, built on distributed data centers.", ["architecture"]],
+  ["von Neumann Architecture", "The stored-program computer model with memory, control unit, arithmetic logic unit, and input/output.", ["architecture"]],
+  ["Flynn Taxonomy", "A classification of architectures based on whether instruction streams and data streams are single or multiple.", ["taxonomy"]],
+  ["SISD", "Single Instruction, Single Data. A serial, non-parallel computer executing one instruction stream on one data stream.", ["taxonomy"]],
+  ["SIMD", "Single Instruction, Multiple Data. One operation is applied simultaneously to multiple data elements, common in GPUs.", ["taxonomy"]],
+  ["MISD", "Multiple Instruction, Single Data. Multiple instruction streams operate on one data stream; rare in real systems.", ["taxonomy"]],
+  ["MIMD", "Multiple Instruction, Multiple Data. Multiple processors execute different instructions on different data; common in modern parallel systems.", ["taxonomy"]],
+  ["Node", "A standalone computer in a cluster, usually containing processors, memory, network interfaces, and local resources.", ["architecture"]],
+  ["CPU / Processor / Core", "Execution resources inside a computer. Modern processors often contain multiple cores, and nodes may contain multiple CPUs.", ["architecture"]],
+  ["Task", "A logically discrete section of computational work executed by a processor or thread.", ["core"]],
+  ["Pipelining", "A parallel technique that breaks a task into stages, with different processing units handling different stages like an assembly line.", ["architecture", "taxonomy"]],
+  ["High Performance Computing (HPC)", "Use of very fast and large computers to solve computationally demanding problems.", ["architecture", "performance"]],
+  ["Supercomputer", "A very high-performance computer, often built from many parallel nodes and used for large scientific or commercial workloads.", ["architecture"]],
+  ["Massively Parallel", "A system with a very large number of processing elements, often hundreds of thousands or millions.", ["architecture"]],
+  ["Embarrassingly Parallel", "A workload made of many independent tasks that require little or no communication between tasks.", ["performance"]],
+  ["Scalability", "The ability of hardware or software to gain proportionate capacity or speedup as resources are added.", ["performance"]],
+  ["Speedup", "The performance improvement from parallelization, often serial wall-clock time divided by parallel wall-clock time.", ["performance"]],
+  ["Efficiency", "How well processors are used, commonly calculated as speedup divided by the number of processors.", ["performance"]],
+  ["Parallel Overhead", "Time spent on coordination rather than useful work, including task startup, communication, synchronization, software overhead, and termination.", ["performance"]],
+  ["Communication Overhead", "Extra cost from packaging, transmitting, waiting for, or coordinating data exchange between tasks.", ["performance", "ipc"]],
+  ["Communication Latency", "Delay before or during communication, especially important when nodes are geographically or network-separated.", ["performance", "ipc"]],
+  ["Bandwidth", "The amount of data that can be communicated per unit of time.", ["performance", "ipc"]],
+  ["Granularity", "The ratio of computation to communication in parallel work.", ["performance"]],
+  ["Fine-Grained Parallelism", "Parallel work with small computation chunks and frequent communication, which can increase overhead.", ["performance"]],
+  ["Coarse-Grained Parallelism", "Parallel work with larger computation chunks and less frequent communication, often better for independent large tasks.", ["performance"]],
+  ["Load Balancing", "Distributing work evenly across processors or nodes to minimize idle time and bottlenecks.", ["performance"]],
+  ["Fault Tolerance", "The ability of a system to continue operating correctly even when some components fail.", ["architecture", "performance"]],
+  ["Data Dependency", "A relationship where execution order affects program results, making parallel execution harder.", ["performance", "ipc"]],
+  ["Barrier", "A synchronization point where tasks wait until all required tasks arrive before continuing.", ["ipc", "performance"]],
+  ["Blocking Communication", "Communication where a task must wait until the operation completes before continuing.", ["ipc", "performance"]],
+  ["Non-Blocking Communication", "Communication that lets a task continue doing useful work while data transfer proceeds.", ["ipc", "performance"]],
+  ["Point-to-Point Communication", "Communication involving one sender and one receiver.", ["ipc"]],
+  ["Collective Communication", "Communication involving a group of tasks, such as broadcast, gather, scatter, or reduce.", ["ipc"]],
+  ["MPI", "Message Passing Interface, the de facto standard API for message passing in distributed-memory parallel programming.", ["ipc", "architecture"]],
+  ["OpenMP", "A directive-based programming model commonly used for shared-memory parallelism in C, C++, and Fortran.", ["architecture", "ipc"]],
+  ["Pthreads", "POSIX Threads, a library-based thread API for explicit shared-memory parallel programming.", ["architecture", "week3"]],
+  ["Data Parallel Model", "A model where tasks perform the same operation on different partitions of a shared or logically global data structure.", ["architecture"]],
+  ["Hybrid Programming Model", "A model combining more than one approach, such as MPI between nodes and OpenMP threads within nodes.", ["architecture"]],
+  ["SPMD", "Single Program, Multiple Data. All tasks run copies of the same program but may work on different data or branch into different roles.", ["architecture"]],
+  ["MPMD", "Multiple Program, Multiple Data. Different tasks may run different programs on different data.", ["architecture"]]
+];
+
+function q(source, text, opts, ans, exp) {
+  return { source, text, opts, ans, exp };
+}
+
+const setA = [
+  q("Set A", "What is the primary objective of parallel computing systems?", ["Improving reliability by duplicating hardware resources", "Organizing large databases across independent machines", "Expanding network connectivity between computer systems", "Reducing program execution time through simultaneous processing"], 3, "Parallel computing uses simultaneous processing to reduce wall-clock execution time."),
+  q("Set A", "In shared memory programming, what is a major responsibility of the developer?", ["Managing distributed file replication across clusters", "Coordinating synchronization to prevent race conditions", "Configuring communication protocols between remote nodes", "Creating routing policies for message transmission systems"], 1, "Shared memory is fast, but the developer must protect shared data with synchronization."),
+  q("Set A", "Which option best represents distributed computing?", ["A graphics card rendering frames for a video game", "A desktop processor running several browser applications", "A Hadoop cluster analyzing massive datasets collaboratively", "A laptop processor executing spreadsheet calculations locally"], 2, "A Hadoop cluster is made of multiple computers collaborating across a network."),
+  q("Set A", "What is the main function of the Map phase in MapReduce?", ["Saving generated outputs within distributed storage systems", "Directing communication requests among participating servers", "Combining processed results into a completed final output", "Splitting data into segments for simultaneous computation"], 3, "The Map phase splits and processes chunks in parallel. Reduce combines the intermediate results."),
+  q("Set A", "Which architecture provides each processor with independent local memory?", ["A multiprocessing model built around centralized memory access", "A design where memory latency varies between processors", "An architecture using separate local memory per processor", "A memory structure where all processors share equal access"], 2, "Distributed memory gives processors or nodes their own local memory."),
+  q("Set A", "Which pair of operations forms the basis of message passing systems?", ["Reading information and writing information to storage", "Allocating memory blocks and releasing unused resources", "Sending information packets and receiving transmitted data", "Encoding communication streams and decoding transferred signals"], 2, "Message passing is built on send and receive operations."),
+  q("Set A", "Which architecture allows every node to function as both client and server?", ["A processing framework based on mapping and reducing tasks", "A cloud platform distributing applications through virtual servers", "A centralized system controlled by dedicated server machines", "A decentralized model where nodes share equal responsibilities"], 3, "Peer-to-peer architecture gives each node both client and server roles."),
+  q("Set A", "Flynn's taxonomy categorizes parallel systems according to what criteria?", ["The operating systems and processor manufacturing designs", "The arrangement of instruction streams and data streams", "The communication speed and network transmission capacity", "The quantity of processors and available memory resources"], 1, "Flynn's taxonomy uses instruction streams and data streams."),
+  q("Set A", "A computer executing one instruction stream on one data stream belongs to which category?", ["A system processing one instruction and one data stream", "A model supporting multiple instructions on shared datasets", "A configuration applying varied operations to identical inputs", "A structure executing many tasks across separate processors"], 0, "Single Instruction, Single Data is SISD, the classic serial category."),
+  q("Set A", "Which term describes the relationship between computation and communication in parallel systems?", ["The quantity of completed operations within a time period", "The delay experienced during data transfer between systems", "The capability of a system to increase processing capacity", "The balance between computational work and communication"], 3, "Granularity describes the ratio or balance between computation and communication."),
+  q("Set A", "A hospital system must analyze millions of patient records for an AI diagnosis platform. Their current single-server setup requires 72 hours to finish processing. Which approach is most appropriate?", ["Using parallel processing across multiple processing cores", "Migrating services toward a decentralized peer network design", "Replacing the current processor with a higher clock-speed model", "Implementing a traditional client-server communication structure"], 0, "Large analysis workloads can be split and processed in parallel to reduce completion time."),
+  q("Set A", "An online shopping platform experiences severe slowdowns during holiday traffic spikes. The company wants to increase server capacity without redesigning the application. Which distributed computing characteristic best solves this issue?", ["A single instruction single data processing organization", "The ability to scale resources efficiently as demand grows", "Uniform processor access to centrally managed memory blocks", "A memory-sharing structure across connected processing units"], 1, "Scalability lets a distributed or cloud system add resources as demand grows."),
+  q("Set A", "During a climate simulation, one node in a computing cluster unexpectedly crashes. The simulation continues operating successfully without losing results. Which distributed computing feature enabled this?", ["Maintaining operation despite hardware or software failures", "Exchanging information continuously between independent processes", "Executing instructions sequentially through staged processing units", "Automatically distributing workloads across active processors evenly"], 0, "Fault tolerance means the system can keep operating despite component failures."),
+  q("Set A", "A rendering studio divides a 4K movie into thousands of independent frames processed simultaneously across 200 computers. Which concept best describes this situation?", ["Multiple instruction streams operating on identical data values", "A memory-sharing approach spanning several distributed systems", "Highly independent tasks executed simultaneously without interaction", "Large processing tasks divided into loosely connected workloads"], 3, "This is coarse-grained or embarrassingly parallel work: large tasks split into mostly independent units."),
+  q("Set A", "Two processors running on the same machine frequently exchange extremely large datasets. Performance speed is the highest priority. Which communication method is most suitable?", ["Shared memory because synchronization is completely unnecessary", "Message passing because operating system calls improve protection", "Shared memory because it minimizes communication overhead costs", "Message passing because it supports communication across networks"], 2, "Shared memory is usually faster for large same-machine data exchange because it avoids per-message overhead."),
+  q("Set A", "A startup rapidly increases from 5 to 50 virtual machines during a product launch, then reduces usage afterward. Which computing model makes this possible?", ["A tightly coupled cluster operating within one local network", "An elastic infrastructure delivered through cloud platforms", "A decentralized network without dedicated control mechanisms", "A grid-based environment connecting geographically separated systems"], 1, "Cloud computing provides elastic, on-demand resources."),
+  q("Set A", "A graphics processor applies the same blur operation simultaneously across thousands of image pixels. Which Flynn taxonomy category best represents this process?", ["One instruction stream operating on one sequence of data", "Multiple operations performed on one shared stream of data", "A single operation applied simultaneously to multiple datasets", "Different instructions executing independently across many datasets"], 2, "SIMD applies a single instruction or operation across many data elements."),
+  q("Set A", "Engineers design a fraud-detection system where several processors perform different analyses on the same transaction stream. Which Flynn classification matches this setup?", ["A single processor executing sequential instructions on data", "One instruction stream simultaneously handling many data values", "Multiple instruction streams analyzing the same incoming dataset", "Independent processors executing separate tasks on unique data"], 2, "Multiple instructions acting on a single data stream is MISD."),
+  q("Set A", "A parallel program finishes in 2 hours using 16 processors, while the serial version requires 20 hours. A colleague claims the parallel version is always more efficient. Which response is most accurate?", ["Parallel systems waste processing resources because of idle time", "Additional processors consistently improve efficiency for all workloads", "Coordination overhead can reduce benefits for smaller workloads", "Parallel execution always decreases total processor utilization time"], 2, "This key was corrected: more processors do not always improve efficiency because overhead can dominate."),
+  q("Set A", "A developer notices performance decreases after adding more processors because processors spend excessive time exchanging information. Which overhead factor is the likely cause?", ["The delay occurring when tasks complete and release resources", "The communication costs associated with transferring shared data", "The licensing restrictions imposed by distributed software vendors", "The initialization time required before parallel tasks can begin"], 1, "Communication overhead can erase the benefits of adding processors."),
+  q("Set A", "A NUMA architecture links two SMP systems. Processor A accesses local memory in 50ns but remote memory in 150ns. Which statement is most accurate?", ["The system qualifies as UMA because processors remain identical", "Memory access latency differs between regions in NUMA systems", "Separate SMP systems require exclusive use of message passing", "Cache coherency cannot function correctly in NUMA architectures"], 1, "NUMA means memory access time is non-uniform and depends on memory location."),
+  q("Set A", "Why does increasing CPUs in a shared memory system not always improve performance proportionally?", ["Shared memory systems cannot expand storage capacity efficiently", "Traffic contention creates bottlenecks on memory communication paths", "Distributed memory becomes mandatory after adding several processors", "Shared memory processors cannot execute tasks independently"], 1, "More CPUs can increase traffic and contention on shared memory paths."),
+  q("Set A", "A parallel application uses fine-grained granularity. What consequence is most likely?", ["Communication overhead becomes larger relative to computation", "Execution becomes slower because fewer tasks are generated", "Distributed architectures become unnecessary for coordination", "Communication demands decrease as processor counts increase"], 0, "Fine-grained tasks communicate frequently, so overhead can become large."),
+  q("Set A", "What distinguishes distributed shared memory systems from pure distributed memory systems?", ["Every processor physically accesses one universal memory structure", "Software creates a shared-memory illusion across distributed nodes", "Communication between machines becomes completely unnecessary", "All processors execute identical instructions on identical datasets"], 1, "DSM hides physical distribution and presents an illusion of shared memory."),
+  q("Set A", "A MIMD computer may execute tasks non-deterministically. What does this imply for developers?", ["Scientific applications cannot operate reliably on MIMD systems", "Deterministic execution is unnecessary in parallel applications", "Synchronization mechanisms are required to ensure correctness", "SIMD systems experience more synchronization concerns than MIMD"], 2, "Non-deterministic execution means synchronization is needed to keep shared results correct.")
+];
+
+const setB = [
+  q("Set B", "What is the main purpose of distributed computing systems?", ["Allowing multiple independent computers to collaborate on tasks", "Increasing the clock speed of a single processor core", "Reducing software licensing costs across organizations", "Replacing operating systems with cloud-based environments"], 0, "Distributed computing coordinates independent computers over a network."),
+  q("Set B", "Which communication mechanism is commonly used in distributed systems?", ["Shared processor registers", "Message passing between independent nodes", "Direct memory replacement", "Centralized cache synchronization only"], 1, "Independent nodes commonly exchange information through messages."),
+  q("Set B", "Which characteristic best describes scalability in distributed computing?", ["Reducing the amount of storage available in systems", "Maintaining identical processor speeds at all times", "Increasing resources to handle larger workloads efficiently", "Restricting communication between distributed machines"], 2, "Scalability is the ability to add resources and handle larger workloads."),
+  q("Set B", "Which distributed system model relies heavily on centralized management?", ["Peer-to-peer architecture", "Client-server architecture", "Mesh networking systems", "Decentralized blockchain platforms"], 1, "Client-server systems center service control in a server or server cluster."),
+  q("Set B", "Which advantage is commonly associated with parallel computing?", ["Eliminating all communication overhead completely", "Preventing any form of synchronization delays", "Faster execution through simultaneous task processing", "Removing the need for algorithms in computation"], 2, "Parallel computing aims for faster execution by processing tasks simultaneously."),
+  q("Set B", "Which operation is responsible for combining intermediate MapReduce outputs?", ["Mapping", "Reducing", "Broadcasting", "Scheduling"], 1, "The Reduce phase combines intermediate results into final output."),
+  q("Set B", "What is a major challenge in distributed systems?", ["Increasing processor clock frequency", "Eliminating operating system kernels", "Handling network failures and latency", "Preventing local memory access"], 2, "Distributed systems must handle failures, latency, and network uncertainty."),
+  q("Set B", "Which Flynn taxonomy category represents one instruction operating on multiple data streams?", ["SIMD", "SISD", "MISD", "MIMD"], 0, "SIMD means Single Instruction, Multiple Data."),
+  q("Set B", "Which architecture is commonly used in modern multicore processors?", ["Vacuum tube systems", "Analog computing structures", "MIMD architectures", "Mechanical relay systems"], 2, "Modern multicore processors commonly support MIMD execution."),
+  q("Set B", "Which factor measures how effectively processors are utilized in parallel systems?", ["Efficiency", "Voltage", "Storage size", "Processor temperature"], 0, "Efficiency measures processor utilization relative to ideal speedup."),
+  q("Set B", "A bank distributes transaction processing across multiple servers worldwide. Which concept does this demonstrate?", ["Shared memory multiprocessing", "Sequential instruction execution", "Centralized computing only", "Distributed computing infrastructure"], 3, "Multiple servers worldwide form a distributed infrastructure."),
+  q("Set B", "Which component in Hadoop stores data across distributed nodes?", ["BIOS firmware", "Device drivers", "CPU cache memory", "HDFS"], 3, "HDFS is Hadoop's distributed file system."),
+  q("Set B", "Why are synchronization mechanisms important in shared memory systems?", ["To reduce screen resolution requirements", "To avoid race conditions during concurrent access", "To replace processor scheduling entirely", "To disable communication between processors"], 1, "This key was corrected: synchronization prevents races during concurrent access."),
+  q("Set B", "Which computing environment provides on-demand virtualized resources over the internet?", ["Edge-only processing systems", "Embedded standalone devices", "Local workstation clusters", "Cloud computing platforms"], 3, "This key was corrected: cloud platforms provide on-demand virtualized resources."),
+  q("Set B", "Which statement best describes fault tolerance?", ["Systems permanently shut down after hardware failure", "Systems continue functioning despite component failures", "Processors execute only one instruction repeatedly", "Applications avoid using redundant resources entirely"], 1, "Fault tolerance means continued operation despite failures."),
+  q("Set B", "In distributed memory systems, how do processors exchange information?", ["Through shared global memory access", "Through explicit message passing", "Through identical instruction streams only", "Through hardware clock synchronization alone"], 1, "This key was corrected: distributed memory relies on explicit communication such as message passing."),
+  q("Set B", "Which granularity type involves very frequent communication between tasks?", ["Coarse-grained parallelism", "Medium-grained architectures", "Fine-grained parallelism", "Distributed standalone execution"], 2, "This key was corrected: fine-grained parallelism has frequent communication."),
+  q("Set B", "What is the role of load balancing in distributed systems?", ["Preventing users from accessing processors remotely", "Distributing workloads evenly across resources", "Reducing processor manufacturing costs", "Eliminating all communication overhead"], 1, "Load balancing keeps work evenly distributed so resources do not sit idle."),
+  q("Set B", "Which architecture allows processors to access a common shared memory space?", ["Distributed memory architecture", "Peer-to-peer architecture", "Shared memory architecture", "Grid-only architecture"], 2, "This key was corrected: shared memory architecture provides a common memory space."),
+  q("Set B", "Which technology is strongly associated with large-scale distributed data analytics?", ["Typewriters", "Mechanical switches", "Hadoop ecosystem tools", "Standalone calculators"], 2, "Hadoop is strongly associated with distributed data analytics."),
+  q("Set B", "Why can communication overhead reduce parallel performance gains?", ["Processors spend additional time coordinating data exchange", "Memory devices stop functioning during execution", "Programs lose all access to storage systems", "CPUs permanently disable synchronization mechanisms"], 0, "Communication time is overhead that takes processors away from useful computation."),
+  q("Set B", "Which concept refers to improving performance by adding more processors?", ["Virtualization", "Speedup", "Encryption", "Compression"], 1, "This key was corrected: speedup measures the performance gain from parallelization."),
+  q("Set B", "Which system is most suitable for highly independent large tasks?", ["Fine-grained tightly coupled systems", "Coarse-grained distributed systems", "Single-core sequential computers", "Analog control architectures"], 1, "This key was corrected: coarse-grained distributed systems fit large independent tasks."),
+  q("Set B", "A supercomputer performs weather forecasting using thousands of processors simultaneously. What type of computing is this?", ["Sequential computing", "Parallel computing", "Manual computing", "Mechanical computing"], 1, "Thousands of processors working simultaneously is parallel computing."),
+  q("Set B", "Which issue occurs when two processes access shared data simultaneously without proper synchronization?", ["Dead battery problem", "Race condition", "Storage virtualization", "Load balancing"], 1, "This key was corrected: unsynchronized shared access can cause a race condition.")
+];
+
+const week3 = [
+  q("Week 3", "What best describes a process?", ["A running program with its own memory space and resources", "A single variable stored inside shared memory", "A hardware-only instruction decoder", "A message header used in distributed systems"], 0, "A process is an independent running program with its own memory space."),
+  q("Week 3", "What best describes a thread?", ["A separate physical computer in a cluster", "A lightweight execution unit inside a process", "A storage partition in HDFS", "A network protocol for RPC"], 1, "A thread is the smallest execution unit inside a process and shares process memory."),
+  q("Week 3", "What is the key distinction between concurrency and parallelism?", ["Concurrency manages multiple tasks; parallelism executes tasks simultaneously", "Concurrency requires multiple machines; parallelism requires only one core", "Concurrency is slower storage; parallelism is faster storage", "Concurrency means no synchronization is required"], 0, "Concurrency is about dealing with multiple tasks; parallelism is about doing them at the same time."),
+  q("Week 3", "Why do threads require synchronization?", ["They share memory within a process", "They cannot communicate with each other", "They always run on separate networks", "They only execute serial instructions"], 0, "Threads share memory, so access to shared data must be coordinated."),
+  q("Week 3", "Which primitive provides exclusive access to a shared resource?", ["Mutex or lock", "Map phase", "HDFS block", "Client request"], 0, "A lock or mutex allows only one thread or process to enter a protected section at a time."),
+  q("Week 3", "Which synchronization primitive uses a counter for limited resources?", ["Semaphore", "Condition variable", "RPC", "Pipeline"], 0, "A semaphore tracks available resource count."),
+  q("Week 3", "What is a condition variable used for?", ["Waiting until a specific condition becomes true", "Classifying instruction streams", "Storing files across Hadoop nodes", "Dividing a program into Map and Reduce"], 0, "Condition variables let threads wait and be signaled when a condition changes."),
+  q("Week 3", "What is a monitor?", ["An abstraction that encapsulates shared data and controlled access procedures", "A screen that displays processor temperature", "A network cable for clusters", "A serial-only execution unit"], 0, "A monitor bundles shared data with synchronized procedures."),
+  q("Week 3", "Which communication primitive supports asynchronous ordered messages?", ["Message queue", "Mutex", "Barrier", "SMP"], 0, "Message queues let tasks send asynchronous messages while preserving order."),
+  q("Week 3", "Which primitive is used to execute a procedure on another machine?", ["RPC", "UMA", "SIMD", "Pthreads"], 0, "Remote Procedure Call invokes a remote procedure as if it were local."),
+  q("Week 3", "What is a deadlock?", ["Tasks wait forever for each other to release resources", "Tasks execute the same instruction on many data values", "A cluster scales down after demand falls", "A program completes with perfect speedup"], 0, "Deadlock is permanent waiting caused by circular resource dependencies."),
+  q("Week 3", "What is a livelock?", ["Tasks keep reacting to each other but fail to make progress", "A single instruction operates on one data stream", "A file is replicated across nodes", "A GPU applies one operation to pixels"], 0, "In livelock, tasks are active but still make no progress."),
+  q("Week 3", "Which technique lets a web server handle many client requests concurrently without one request blocking all others?", ["Threads or asynchronous I/O", "Only SISD execution", "Turning off IPC", "Using no synchronization primitives"], 0, "Web servers commonly use threads, async I/O, or event loops to handle concurrent requests."),
+  q("Week 3", "Why are processes more isolated than threads?", ["Each process has its own memory space", "Each process always runs on a different physical country", "Processes cannot use operating system resources", "Threads never share memory"], 0, "Process memory isolation improves stability and security."),
+  q("Week 3", "Which is an example of communication rather than synchronization?", ["Channel", "Mutex", "Semaphore", "Barrier"], 0, "Channels pass messages. Mutexes, semaphores, and barriers primarily coordinate access or timing.")
+];
+
+const quizModes = [
+  { id: "setA", title: "Set A", meta: "25 questions", desc: "Original Set A with corrected answer-key contradictions.", build: () => shuffle([...setA]) },
+  { id: "setB", title: "Set B", meta: "25 questions", desc: "Original Set B with corrected answer-key contradictions.", build: () => shuffle([...setB]) },
+  { id: "combined", title: "Combined", meta: "50 questions", desc: "Set A and Set B together in one randomized quiz.", build: () => shuffle([...setA, ...setB]) },
+  { id: "week3", title: "Week 3", meta: "15 questions", desc: "Processes, threads, concurrency, primitives, deadlock, and livelock.", build: () => shuffle([...week3]) },
+  { id: "full50", title: "Full Review 50", meta: "50 questions", desc: "Randomized 50-question exam from Set A, Set B, and Week 3.", build: buildFull50 }
+];
+
+let activeSection = "overview";
+let glossFilter = "all";
+let flashFilter = "all";
+let flashDeck = [];
+let flashIndex = 0;
+let flashFlipped = false;
+let quizState = {
+  mode: null,
+  questions: [],
+  index: 0,
+  score: 0,
+  answered: false,
+  misses: []
+};
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildFull50() {
+  const guaranteedWeek3 = shuffle([...week3]).slice(0, 10);
+  const base = shuffle([...setA, ...setB]).slice(0, 40);
+  return shuffle([...base, ...guaranteedWeek3]);
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function setSection(id) {
+  activeSection = id;
+  document.querySelectorAll(".section").forEach(section => {
+    section.classList.toggle("active", section.id === "section-" + id);
+  });
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.section === id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderNav() {
+  const nav = document.getElementById("main-nav");
+  nav.innerHTML = navItems.map(([id, label], index) => `
+    <button class="nav-btn ${id === activeSection ? "active" : ""}" data-section="${id}">
+      <span class="nav-num">${String(index + 1).padStart(2, "0")}</span>
+      <span class="nav-label">${escapeHtml(label)}</span>
+    </button>
+  `).join("");
+  nav.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => setSection(btn.dataset.section));
+  });
+}
+
+function renderOverviewArchitecture() {
+  document.getElementById("overview-architecture").innerHTML = architectureCards.map(card => `
+    <article class="card compact">
+      <div class="tag">${escapeHtml(card.tag)}</div>
+      <h3>${escapeHtml(card.title)}</h3>
+      <p>${escapeHtml(card.body)}</p>
+    </article>
+  `).join("");
+}
+
+function renderStudy() {
+  const studyNav = document.getElementById("study-nav");
+  studyNav.innerHTML = studySections.map((section, index) => `
+    <button class="chip" data-study="${section.key}">${String(index + 1).padStart(2, "0")} ${escapeHtml(section.title.split(":")[0])}</button>
+  `).join("");
+  studyNav.querySelectorAll("[data-study]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.getElementById("study-" + btn.dataset.study).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  document.getElementById("study-list").innerHTML = studySections.map((section, index) => `
+    <article class="study-card" id="study-${section.key}">
+      <div class="study-num">${String(index + 1).padStart(2, "0")}</div>
+      <div class="study-copy">
+        <h3>${escapeHtml(section.title)}</h3>
+        <p>${escapeHtml(section.body)}</p>
+        <ul class="study-list">
+          ${section.points.map(point => `<li>${escapeHtml(point)}</li>`).join("")}
+        </ul>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderGlossary() {
+  const query = document.getElementById("gloss-search").value.trim().toLowerCase();
+  const filtered = glossary.filter(([term, def, tags]) => {
+    const matchesFilter = glossFilter === "all" || tags.includes(glossFilter);
+    const haystack = [term, def, tags.join(" ")].join(" ").toLowerCase();
+    return matchesFilter && (!query || haystack.includes(query));
+  });
+  document.getElementById("gloss-list").innerHTML = filtered.map(([term, def, tags]) => `
+    <article class="gloss-entry">
+      <div class="gloss-top">
+        <div class="gloss-term">${escapeHtml(term)}</div>
+        <div class="gloss-tags">${tags.map(tag => `<span class="gloss-tag">${escapeHtml(tag)}</span>`).join("")}</div>
+      </div>
+      <div class="gloss-def">${escapeHtml(def)}</div>
+    </article>
+  `).join("") || `<div class="card"><p>No matching glossary terms.</p></div>`;
+}
+
+function bindGlossary() {
+  document.getElementById("gloss-search").addEventListener("input", renderGlossary);
+  document.querySelectorAll("#section-glossary .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      glossFilter = btn.dataset.filter;
+      document.querySelectorAll("#section-glossary .chip").forEach(item => item.classList.toggle("active", item === btn));
+      renderGlossary();
+    });
+  });
+}
+
+function buildFlashDeck() {
+  flashDeck = glossary
+    .filter(([, , tags]) => flashFilter === "all" || tags.includes(flashFilter))
+    .map(([term, def, tags]) => ({ term, def, tags }));
+  flashIndex = Math.min(flashIndex, Math.max(0, flashDeck.length - 1));
+  flashFlipped = false;
+}
+
+function renderFlash() {
+  if (!flashDeck.length) buildFlashDeck();
+  const card = flashDeck[flashIndex];
+  document.getElementById("flash-label").textContent = flashFlipped ? "definition" : "term";
+  document.getElementById("flash-front").textContent = card ? card.term : "No terms";
+  document.getElementById("flash-back").textContent = card ? card.def : "";
+  document.getElementById("flash-front").style.display = flashFlipped ? "none" : "block";
+  document.getElementById("flash-back").style.display = flashFlipped ? "block" : "none";
+  document.getElementById("flash-count").textContent = card ? `${flashIndex + 1} / ${flashDeck.length} terms` : "0 terms";
+}
+
+function flipFlash() {
+  flashFlipped = !flashFlipped;
+  renderFlash();
+}
+
+function bindFlash() {
+  const flashCard = document.getElementById("flash-card");
+  flashCard.addEventListener("click", flipFlash);
+  flashCard.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      flipFlash();
+    }
+  });
+  document.getElementById("flash-next").addEventListener("click", () => {
+    flashIndex = (flashIndex + 1) % flashDeck.length;
+    flashFlipped = false;
+    renderFlash();
+  });
+  document.getElementById("flash-prev").addEventListener("click", () => {
+    flashIndex = (flashIndex - 1 + flashDeck.length) % flashDeck.length;
+    flashFlipped = false;
+    renderFlash();
+  });
+  document.getElementById("flash-shuffle").addEventListener("click", () => {
+    flashDeck = shuffle(flashDeck);
+    flashIndex = 0;
+    flashFlipped = false;
+    renderFlash();
+  });
+  document.querySelectorAll(".flash-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      flashFilter = btn.dataset.filter;
+      document.querySelectorAll(".flash-filter").forEach(item => item.classList.toggle("active", item === btn));
+      buildFlashDeck();
+      renderFlash();
+    });
+  });
+}
+
+function renderQuizModes() {
+  document.getElementById("quiz-modes").innerHTML = quizModes.map(mode => `
+    <button class="mode-card" data-mode="${mode.id}">
+      <span>
+        <span class="mode-title">${escapeHtml(mode.title)}</span>
+        <span class="mode-meta">${escapeHtml(mode.meta)}</span>
+      </span>
+      <span class="mode-desc">${escapeHtml(mode.desc)}</span>
+    </button>
+  `).join("");
+  document.querySelectorAll(".mode-card").forEach(card => {
+    card.addEventListener("click", () => startQuiz(card.dataset.mode));
+  });
+}
+
+function startQuiz(modeId) {
+  const mode = quizModes.find(item => item.id === modeId);
+  quizState = {
+    mode,
+    questions: mode.build(),
+    index: 0,
+    score: 0,
+    answered: false,
+    misses: []
+  };
+  document.querySelectorAll(".mode-card").forEach(card => card.classList.toggle("active", card.dataset.mode === modeId));
+  document.getElementById("quiz-panel").style.display = "block";
+  document.getElementById("quiz-result").style.display = "none";
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const state = quizState;
+  if (!state.mode) return;
+  if (state.index >= state.questions.length) {
+    showQuizResult();
+    return;
+  }
+  const item = state.questions[state.index];
+  state.answered = false;
+  const progress = Math.round((state.index / state.questions.length) * 100);
+  document.getElementById("quiz-progress").style.width = progress + "%";
+  document.getElementById("quiz-meta").textContent = `${state.mode.title} | Question ${state.index + 1} of ${state.questions.length}`;
+  document.getElementById("quiz-question").textContent = item.text;
+  document.getElementById("quiz-feedback").style.display = "none";
+  document.getElementById("quiz-feedback").innerHTML = "";
+  document.getElementById("quiz-score").textContent = `Score: ${state.score}`;
+  document.getElementById("quiz-next").textContent = "Next";
+  document.getElementById("quiz-next").disabled = true;
+  document.getElementById("quiz-options").innerHTML = item.opts.map((option, index) => `
+    <button class="option" data-option="${index}">
+      <span class="letter">${String.fromCharCode(65 + index)}</span>
+      <span>${escapeHtml(option)}</span>
+    </button>
+  `).join("");
+  document.querySelectorAll(".option").forEach(button => {
+    button.addEventListener("click", () => answerQuestion(Number(button.dataset.option)));
+  });
+}
+
+function answerQuestion(choice) {
+  const state = quizState;
+  if (state.answered) return;
+  const item = state.questions[state.index];
+  state.answered = true;
+  const correct = choice === item.ans;
+  if (correct) {
+    state.score++;
+  } else {
+    state.misses.push({ item, choice });
+  }
+  document.querySelectorAll(".option").forEach((button, index) => {
+    button.disabled = true;
+    if (index === item.ans) button.classList.add("correct");
+    if (index === choice && index !== item.ans) button.classList.add("wrong");
+  });
+  const fb = document.getElementById("quiz-feedback");
+  fb.style.display = "block";
+  fb.innerHTML = `<b>${correct ? "Correct." : "Incorrect."}</b> ${escapeHtml(item.exp)}`;
+  document.getElementById("quiz-score").textContent = `Score: ${state.score}`;
+  document.getElementById("quiz-next").disabled = false;
+  if (state.index === state.questions.length - 1) {
+    document.getElementById("quiz-next").textContent = "Finish";
+  }
+}
+
+function nextQuestion() {
+  if (!quizState.mode) {
+    startQuiz("setA");
+    return;
+  }
+  if (!quizState.answered) return;
+  quizState.index++;
+  renderQuestion();
+}
+
+function showQuizResult() {
+  const state = quizState;
+  const total = state.questions.length;
+  const pct = Math.round((state.score / total) * 100);
+  document.getElementById("quiz-progress").style.width = "100%";
+  document.getElementById("quiz-panel").style.display = "none";
+  document.getElementById("quiz-result").style.display = "block";
+  document.getElementById("result-num").textContent = `${state.score} / ${total}`;
+  const message = pct >= 90
+    ? "Excellent. You have strong command of the material."
+    : pct >= 75
+      ? "Solid work. Review the missed topics and take Full Review 50 next."
+      : pct >= 60
+        ? "Good start. Use the Study Guide and Flashcards before retrying."
+        : "Review the foundations, memory models, and Week 3 primitives, then try again.";
+  document.getElementById("result-msg").textContent = `${pct}% - ${message}`;
+  const misses = state.misses.slice(0, 8);
+  document.getElementById("review-list").innerHTML = misses.length
+    ? misses.map(({ item, choice }) => `
+        <div class="review-item">
+          <b>${escapeHtml(item.source)}:</b> ${escapeHtml(item.text)}<br>
+          Your answer: ${escapeHtml(item.opts[choice])}<br>
+          Correct answer: ${escapeHtml(item.opts[item.ans])}
+        </div>
+      `).join("")
+    : `<div class="review-item"><b>No misses.</b> That was clean.</div>`;
+}
+
+function bindQuiz() {
+  document.getElementById("quiz-next").addEventListener("click", nextQuestion);
+  document.getElementById("result-restart").addEventListener("click", () => {
+    if (quizState.mode) startQuiz(quizState.mode.id);
+  });
+}
+
+function init() {
+  renderNav();
+  renderOverviewArchitecture();
+  renderStudy();
+  bindGlossary();
+  renderGlossary();
+  buildFlashDeck();
+  bindFlash();
+  renderFlash();
+  renderQuizModes();
+  bindQuiz();
+  document.getElementById("stat-gloss").textContent = glossary.length;
+}
+
+init();
+</script>
+</body>
+</html>
