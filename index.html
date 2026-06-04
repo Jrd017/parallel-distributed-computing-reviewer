@@ -41,7 +41,7 @@
     line-height: 1.55;
   }
 
-  button, input, select, textarea { font: inherit; }
+  button, input, select { font: inherit; }
 
   button {
     -webkit-tap-highlight-color: transparent;
@@ -697,11 +697,6 @@
     margin: 16px 0 20px;
   }
 
-  #practice-modes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    max-width: 760px;
-  }
-
   .mode-card {
     text-align: left;
     min-height: 118px;
@@ -870,70 +865,6 @@
     font-size: 12px;
   }
 
-  .text-answer {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-    color: var(--ink);
-    padding: 13px 14px;
-    outline: none;
-    font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .text-answer:focus {
-    border-color: var(--ink);
-    box-shadow: 0 0 0 3px rgba(11, 11, 11, .06);
-  }
-
-  textarea.text-answer {
-    min-height: 160px;
-    resize: vertical;
-  }
-
-  .practice-note {
-    color: var(--muted);
-    font-size: 13px;
-    margin: -6px 0 12px;
-  }
-
-  .practice-buttons {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-
-  .answer-tokens {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-  }
-
-  .answer-token {
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    padding: 4px 9px;
-    color: var(--muted);
-    background: var(--panel);
-    font-family: var(--font-mono);
-    font-size: 10px;
-  }
-
-  .answer-token.found {
-    border-color: #b7d5bf;
-    color: var(--good);
-    background: #e7f1ea;
-  }
-
-  .answer-token.missed {
-    border-color: #e1b7b7;
-    color: var(--bad);
-    background: #f4eaea;
-  }
-
   .result {
     display: none;
     background: var(--panel);
@@ -1081,11 +1012,6 @@
       grid-template-columns: 1fr;
     }
 
-    #practice-modes {
-      grid-template-columns: 1fr;
-      max-width: none;
-    }
-
     .stat {
       min-height: 78px;
       display: flex;
@@ -1145,14 +1071,6 @@
       align-items: stretch;
     }
 
-    .practice-buttons {
-      justify-content: stretch;
-    }
-
-    .practice-buttons .btn {
-      flex: 1;
-    }
-
     .quiz-meta {
       white-space: normal;
     }
@@ -1171,7 +1089,7 @@
       <div>
         <div class="brand-kicker">CS Reviewer</div>
         <h1>Parallel & Distributed Computing</h1>
-        <p>Complete reviewer from your notes, Week 3-4 material, the architecture document, and the multithreading lab.</p>
+        <p>Complete reviewer from your notes, Week 3 material, and the architecture document.</p>
       </div>
     </div>
     <nav class="nav" aria-label="Main navigation" id="main-nav"></nav>
@@ -1183,14 +1101,14 @@
       <div class="page-head">
         <div class="eyebrow">Reviewer Map</div>
         <h2 class="page-title">Everything you need to know, organized for recall.</h2>
-        <p class="page-sub">Start with the big picture, then use Compare, Study Guide, Glossary, Flashcards, typed Enumeration / Identification, and Quiz modes to reinforce the material.</p>
+        <p class="page-sub">Start with the big picture, then use Compare, Study Guide, Glossary, Flashcards, and Quiz modes to reinforce the material.</p>
       </div>
 
       <div class="stats-row">
-        <div class="stat"><div class="stat-label">mcq modes</div><div class="stat-value">5</div></div>
-        <div class="stat"><div class="stat-label">typed drills</div><div class="stat-value">3</div></div>
+        <div class="stat"><div class="stat-label">quiz modes</div><div class="stat-value">5</div></div>
         <div class="stat"><div class="stat-label">set A</div><div class="stat-value">25</div></div>
         <div class="stat"><div class="stat-label">set B</div><div class="stat-value">25</div></div>
+        <div class="stat"><div class="stat-label">week 3 drill</div><div class="stat-value">15</div></div>
         <div class="stat"><div class="stat-label">glossary</div><div class="stat-value" id="stat-gloss">0</div></div>
       </div>
 
@@ -1307,7 +1225,7 @@
       <div class="page-head">
         <div class="eyebrow">Study Guide</div>
         <h2 class="page-title">A complete checklist for the reviewer and exam.</h2>
-        <p class="page-sub">This section collects the important points from your sources, including Week 3 processes, threads, primitives, and the Week 3-4 multithreading enrollment laboratory.</p>
+        <p class="page-sub">This section collects the important points from your sources, including the Week 3 topics on processes, threads, concurrency, synchronization, and communication primitives.</p>
       </div>
       <div class="study-nav" id="study-nav"></div>
       <div id="study-list"></div>
@@ -1328,7 +1246,6 @@
         <button class="chip" data-filter="performance">Performance</button>
         <button class="chip" data-filter="ipc">IPC</button>
         <button class="chip" data-filter="week3">Week 3</button>
-        <button class="chip" data-filter="week34">Week 3-4 Lab</button>
       </div>
       <div class="gloss-list" id="gloss-list"></div>
     </section>
@@ -1353,7 +1270,6 @@
           <div class="tools-row" style="margin: 14px 0 0;">
             <button class="chip active flash-filter" data-filter="all">All</button>
             <button class="chip flash-filter" data-filter="week3">Week 3</button>
-            <button class="chip flash-filter" data-filter="week34">Week 3-4 Lab</button>
             <button class="chip flash-filter" data-filter="taxonomy">Taxonomy</button>
             <button class="chip flash-filter" data-filter="performance">Performance</button>
           </div>
@@ -1364,41 +1280,6 @@
           <button class="btn primary" id="flash-shuffle" style="width:100%; margin-top:8px;">Shuffle</button>
           <div class="counter" id="flash-count"></div>
         </aside>
-      </div>
-    </section>
-
-    <section class="section" id="section-practice">
-      <div class="page-head">
-        <div class="eyebrow">Typed Recall</div>
-        <h2 class="page-title">Enumeration and identification practice for tomorrow.</h2>
-        <p class="page-sub">Type the answers instead of choosing letters. Enumeration accepts commas, semicolons, or one answer per line; identification accepts the exact term with forgiving capitalization and spacing.</p>
-      </div>
-
-      <div class="quiz-modes" id="practice-modes"></div>
-
-      <div class="quiz-panel" id="practice-panel">
-        <div class="quiz-topline">
-          <div class="progress-track"><div class="progress-fill" id="practice-progress"></div></div>
-          <div class="quiz-meta" id="practice-meta">Choose a practice mode</div>
-        </div>
-        <div class="question" id="practice-question">Select Enumeration First, Full Identification, or Mixed Random to begin.</div>
-        <p class="practice-note" id="practice-hint">This drill focuses on lists, exact thread names, Swing components, status colors, and Week 3 primitives.</p>
-        <div id="practice-answer-area"></div>
-        <div class="feedback" id="practice-feedback"></div>
-        <div class="quiz-actions">
-          <div class="score" id="practice-score">Score: 0</div>
-          <div class="practice-buttons">
-            <button class="btn" id="practice-show" disabled>Show Answer</button>
-            <button class="btn primary" id="practice-submit" disabled>Start</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="result" id="practice-result">
-        <div class="result-num" id="practice-result-num"></div>
-        <p class="result-msg" id="practice-result-msg"></p>
-        <button class="btn primary" id="practice-restart">Try Again</button>
-        <div class="review-list" id="practice-review-list"></div>
       </div>
     </section>
 
@@ -1442,7 +1323,6 @@ const navItems = [
   ["study", "Study Guide"],
   ["glossary", "Glossary"],
   ["flashcards", "Flashcards"],
-  ["practice", "Enum / ID"],
   ["quiz", "Quiz"]
 ];
 
@@ -1522,45 +1402,6 @@ const studySections = [
       "Condition variables let threads wait until a specific condition becomes true.",
       "Monitors wrap shared data and operations into a controlled synchronization abstraction.",
       "Channels, message queues, shared memory, I/O primitives, and RPC are common communication primitives."
-    ]
-  },
-  {
-    key: "week34-lab",
-    title: "Week 3-4: multithreading enrollment laboratory",
-    body: "The laboratory asks for a Java Swing enrollment procedure that uses multithreading so validation, assessment, and confirmation work can run as separate observable tasks in the GUI.",
-    points: [
-      "Intended outcomes: apply principles of multithreading and Java GUI; create a GUI-based business application using Java.",
-      "Main enrollment procedure sequence: Registration -> Payment -> Schedule.",
-      "Registration inputs the student's personal information.",
-      "Payment computes the total tuition fee from lecture fee, laboratory fee, and miscellaneous fee.",
-      "Schedule lists all courses enrolled by the student.",
-      "Additional threaded tasks: Assessment -> Student Validation -> Enrollment Confirmation.",
-      "Assessment displays the student's enrolled units and uses the thread name AssessmentThread.",
-      "Student Validation verifies that required personal information fields are filled out, displays a validation message, and uses ValidationThread.",
-      "Enrollment Confirmation displays student information, courses enrolled, total tuition fee, and the enrollment status message Successfully Enrolled; it uses ConfirmationThread.",
-      "Core idea: multithreading keeps validation, assessment, and confirmation separate from the main UI flow, so the application can stay responsive and observable."
-    ]
-  },
-  {
-    key: "week34-enumeration",
-    title: "Week 3-4: lists to memorize for enumeration",
-    body: "These are the exact list-style items most likely to appear as enumeration questions from the lab handout and Week 3 notes.",
-    points: [
-      "Six enrollment procedure processes: Registration, Payment, Schedule, Assessment, Student Validation, Enrollment Confirmation.",
-      "Three required thread names: AssessmentThread, ValidationThread, ConfirmationThread.",
-      "Eight Java Swing components: JFrame, JPanel, JLabel, JTextField, JButton, JTable, JTextArea, JProgressBar.",
-      "Three status colors: Processing = Yellow, Completed = Green, Error = Red.",
-      "Five required screens or screenshots: Student Registration -> Subject Selection -> Payment & Fees -> Student Dashboard -> Enrollment Success.",
-      "Payment fee components: lecture fee, laboratory fee, miscellaneous fee.",
-      "Confirmation summary items: student information, courses enrolled, total tuition fee, enrollment status message.",
-      "Subject Selection shows a course table, total selected units, AssessmentThread status, and a process log.",
-      "Payment & Fees shows fee breakdown, total tuition fee, completed AssessmentThread status, and payment process log.",
-      "Student Dashboard shows student information, enrolled courses, schedules, and completed ConfirmationThread status.",
-      "Synchronization primitives: locks/mutexes, semaphores, condition variables, monitors, event wait handles.",
-      "Communication primitives: channels, message queues, shared memory, input/output primitives, remote procedure calls.",
-      "Process characteristics: independent execution, own memory space, high context-switching overhead, IPC communication.",
-      "Thread characteristics: shared process memory, lower overhead, needs synchronization, faster context switching.",
-      "Message contents: header identifying sender and receiver, data block, process control information."
     ]
   },
   {
@@ -1679,46 +1520,6 @@ const glossary = [
   ["Message Queue", "A communication primitive that lets processes or threads send messages asynchronously while preserving delivery order.", ["week3", "ipc"]],
   ["Remote Procedure Call (RPC)", "A communication technique that lets a process invoke a procedure on another machine as if it were local.", ["week3", "ipc", "architecture"]],
   ["Input / Output Primitives", "Operations such as send and receive used for communication between processes or threads.", ["week3", "ipc"]],
-  ["Multithreading", "Running multiple threads within a program so separate tasks can proceed concurrently while sharing the same process resources.", ["week3", "week34", "ipc"]],
-  ["Java Swing", "A Java GUI toolkit used in the laboratory to build windows, panels, buttons, text fields, tables, text areas, and progress bars.", ["week34"]],
-  ["Enrollment Procedure", "The laboratory workflow made of registration, payment, schedule, assessment, student validation, and enrollment confirmation.", ["week34"]],
-  ["Registration", "The enrollment process where the student's personal information is entered.", ["week34"]],
-  ["Payment", "The enrollment process that computes total tuition fee from lecture, laboratory, and miscellaneous fees.", ["week34"]],
-  ["Schedule", "The enrollment process that lists all courses enrolled by the student.", ["week34"]],
-  ["Assessment", "The additional task that displays the student's enrolled units.", ["week34"]],
-  ["AssessmentThread", "The thread responsible for the assessment task and displaying enrolled units.", ["week34"]],
-  ["Student Validation", "The additional task that verifies required personal information fields and displays a validation message before proceeding.", ["week34"]],
-  ["ValidationThread", "The thread responsible for checking required personal information fields before the enrollment flow proceeds.", ["week34"]],
-  ["Enrollment Confirmation", "The additional task that displays the enrollment summary and generates the Successfully Enrolled status message.", ["week34"]],
-  ["ConfirmationThread", "The thread responsible for enrollment confirmation and the final summary/status message.", ["week34"]],
-  ["Total Tuition Fee", "The computed total of all fees in the lab: lecture fee, laboratory fee, and miscellaneous fee.", ["week34"]],
-  ["Lecture Fee", "One component of the total tuition fee used in the Payment process.", ["week34"]],
-  ["Laboratory Fee", "One component of the total tuition fee used in the Payment process.", ["week34"]],
-  ["Miscellaneous Fee", "One component of the total tuition fee used in the Payment process.", ["week34"]],
-  ["Enrolled Units", "The total units selected by the student and displayed during the Assessment task.", ["week34"]],
-  ["Required Personal Information Fields", "The registration fields that Student Validation must check before the enrollment flow can continue.", ["week34"]],
-  ["Validation Message", "The message shown after checking whether all required personal information fields are complete.", ["week34"]],
-  ["Enrollment Status Message", "The final status generated by Enrollment Confirmation, especially the phrase Successfully Enrolled.", ["week34"]],
-  ["Successfully Enrolled", "The required successful enrollment status message shown by the confirmation dialog or final confirmation task.", ["week34"]],
-  ["JFrame", "The top-level Java Swing window used to hold the application's GUI.", ["week34"]],
-  ["JPanel", "A Java Swing container used to group related controls or areas inside a window.", ["week34"]],
-  ["JLabel", "A Java Swing component used to display static text or labels.", ["week34"]],
-  ["JTextField", "A Java Swing component used for single-line text input.", ["week34"]],
-  ["JButton", "A Java Swing component used for clickable user actions.", ["week34"]],
-  ["JTable", "A Java Swing component used to display tabular data such as course lists or schedules.", ["week34"]],
-  ["JTextArea", "A Java Swing component used for multi-line text such as process logs or summaries.", ["week34"]],
-  ["JProgressBar", "A Java Swing component used to show process progress or ongoing work.", ["week34"]],
-  ["Thread Status Panel", "A separate GUI panel showing each thread's current state in the laboratory application.", ["week34"]],
-  ["Timestamp", "A recorded start or end time showing when a process begins or finishes.", ["week34"]],
-  ["Processing Status", "A thread state represented by the color yellow in the laboratory requirements.", ["week34"]],
-  ["Completed Status", "A thread state represented by the color green in the laboratory requirements.", ["week34"]],
-  ["Error Status", "A thread state represented by the color red in the laboratory requirements.", ["week34"]],
-  ["Process Log", "A displayed record of process activity, such as validation, assessment, payment, or confirmation updates.", ["week34"]],
-  ["Student Registration Screen", "The screen where personal information is entered and ValidationThread may appear as processing.", ["week34"]],
-  ["Subject Selection Screen", "The screen with the course table, total selected units, AssessmentThread status, and process log.", ["week34"]],
-  ["Payment & Fees Screen", "The screen with fee breakdown, total tuition fee, completed AssessmentThread status, and payment log.", ["week34"]],
-  ["Student Dashboard", "The screen summarizing student information, enrolled courses, schedules, and ConfirmationThread status.", ["week34"]],
-  ["Enrollment Success Dialog", "The final dialog showing Successfully Enrolled and an OK button.", ["week34"]],
   ["Shared Memory Architecture", "A hardware architecture where processors have access to common physical or logical memory.", ["architecture"]],
   ["Distributed Memory Architecture", "A system where each processor or node has its own local memory and must communicate explicitly to access remote data.", ["architecture"]],
   ["Hybrid Distributed-Shared Memory", "An architecture combining shared-memory nodes with distributed-memory communication between nodes.", ["architecture"]],
@@ -1857,273 +1658,6 @@ const week3 = [
   q("Week 3", "Which is an example of communication rather than synchronization?", ["Channel", "Mutex", "Semaphore", "Barrier"], 0, "Channels pass messages. Mutexes, semaphores, and barriers primarily coordinate access or timing.")
 ];
 
-function answer(label, variants = []) {
-  return { label, variants: [label, ...variants] };
-}
-
-function normalizeAnswerItems(items) {
-  return items.map(item => typeof item === "string" ? answer(item) : item);
-}
-
-function enumQuestion(prompt, answers, hint, exp) {
-  return { type: "enumeration", prompt, answers: normalizeAnswerItems(answers), hint, exp };
-}
-
-function idQuestion(prompt, answers, hint, exp) {
-  return { type: "identification", prompt, answers: normalizeAnswerItems(Array.isArray(answers) ? answers : [answers]), hint, exp };
-}
-
-const enumerationQuestions = [
-  enumQuestion(
-    "Enumerate the six processes in the multithreaded enrollment procedure.",
-    ["Registration", "Payment", "Schedule", "Assessment", "Student Validation", "Enrollment Confirmation"],
-    "Three are main processes and three are additional threaded tasks.",
-    "The full lab workflow is Registration, Payment, Schedule, Assessment, Student Validation, and Enrollment Confirmation."
-  ),
-  enumQuestion(
-    "Enumerate the three original/main enrollment processes.",
-    ["Registration", "Payment", "Schedule"],
-    "These are the first three processes listed in the lab problem.",
-    "The original enrollment procedure uses Registration, Payment, and Schedule."
-  ),
-  enumQuestion(
-    "Enumerate the three additional threaded tasks added to the enrollment procedure.",
-    ["Assessment", "Student Validation", "Enrollment Confirmation"],
-    "These are the extra tasks with thread names.",
-    "The additional threaded tasks are Assessment, Student Validation, and Enrollment Confirmation."
-  ),
-  enumQuestion(
-    "Enumerate the three required thread names in the laboratory.",
-    ["AssessmentThread", "ValidationThread", "ConfirmationThread"],
-    "Each name ends with Thread.",
-    "The required thread names are AssessmentThread, ValidationThread, and ConfirmationThread."
-  ),
-  enumQuestion(
-    "Enumerate the eight Java Swing components required by the bonus GUI features.",
-    ["JFrame", "JPanel", "JLabel", "JTextField", "JButton", "JTable", "JTextArea", "JProgressBar"],
-    "Think window, panel, label, text input, button, table, multi-line text, progress.",
-    "The required Swing components are JFrame, JPanel, JLabel, JTextField, JButton, JTable, JTextArea, and JProgressBar."
-  ),
-  enumQuestion(
-    "Enumerate the three thread status labels.",
-    ["Processing", "Completed", "Error"],
-    "These are the states shown by color.",
-    "The status labels are Processing, Completed, and Error."
-  ),
-  enumQuestion(
-    "Enumerate the status colors in order: Processing, Completed, Error.",
-    ["Yellow", "Green", "Red"],
-    "Processing first, Completed second, Error third.",
-    "Processing is Yellow, Completed is Green, and Error is Red."
-  ),
-  enumQuestion(
-    "Enumerate the five required screens or screenshots in order.",
-    ["Student Registration", "Subject Selection", "Payment & Fees", "Student Dashboard", "Enrollment Success"],
-    "Start at registration and end at the success dialog.",
-    "The required sequence is Student Registration -> Subject Selection -> Payment & Fees -> Student Dashboard -> Enrollment Success."
-  ),
-  enumQuestion(
-    "Enumerate the three fee components used to compute total tuition fee.",
-    ["Lecture Fee", "Laboratory Fee", "Miscellaneous Fee"],
-    "The total tuition fee is the total of all three.",
-    "Payment computes total tuition fee from lecture fee, laboratory fee, and miscellaneous fee."
-  ),
-  enumQuestion(
-    "Enumerate the four items Enrollment Confirmation must display or generate.",
-    ["Student Information", "Courses Enrolled", "Total Tuition Fee", "Enrollment Status Message"],
-    "It summarizes the student, courses, payment, and status.",
-    "Enrollment Confirmation displays student information, courses enrolled, total tuition fee, and an enrollment status message."
-  ),
-  enumQuestion(
-    "Enumerate the four items shown on the Subject Selection screen.",
-    ["Course Table", "Total Selected Units", "AssessmentThread Status", "Process Log"],
-    "It shows subjects, units, thread state, and log output.",
-    "Subject Selection shows the course table, total selected units, AssessmentThread status, and process log."
-  ),
-  enumQuestion(
-    "Enumerate the four items shown on the Payment & Fees screen.",
-    ["Fee Breakdown", "Total Tuition Fee", "Completed AssessmentThread Status", "Payment Process Log"],
-    "It shows fees, total, completed assessment status, and log output.",
-    "Payment & Fees shows fee breakdown, total tuition fee, completed AssessmentThread status, and payment process log."
-  ),
-  enumQuestion(
-    "Enumerate the four items shown on the Student Dashboard.",
-    ["Student Information", "Enrolled Courses", "Schedules", "ConfirmationThread Status"],
-    "It is the final summary screen before/with confirmation.",
-    "Student Dashboard shows student information, enrolled courses, schedules, and ConfirmationThread status."
-  ),
-  enumQuestion(
-    "Enumerate the two intended outcomes of the laboratory.",
-    ["Apply principles of multithreading and Java GUI", "Create a GUI-based business application using Java"],
-    "One outcome is conceptual; the other is an application product.",
-    "The lab outcomes are applying multithreading and Java GUI principles, and creating a GUI-based business application using Java."
-  ),
-  enumQuestion(
-    "Enumerate the two basic operations of message passing.",
-    [answer("send()", ["send", "send message"]), answer("receive()", ["receive", "receive message"])],
-    "These are usually written as function-like operations.",
-    "Message passing is built on send() and receive()."
-  ),
-  enumQuestion(
-    "Enumerate the three common contents of a message.",
-    ["Header identifying sender and receiver", "Block of data", "Process control information"],
-    "A message needs identity, payload, and control details.",
-    "A message may contain a header identifying sender and receiver, a block of data, and process control information."
-  ),
-  enumQuestion(
-    "Enumerate five synchronization primitives from Week 3.",
-    [
-      answer("Locks / Mutexes", ["Locks", "Mutexes", "Lock", "Mutex"]),
-      "Semaphores",
-      "Condition Variables",
-      "Monitors",
-      "Event Wait Handles"
-    ],
-    "These coordinate access and timing.",
-    "Synchronization primitives include locks/mutexes, semaphores, condition variables, monitors, and event wait handles."
-  ),
-  enumQuestion(
-    "Enumerate five communication primitives from Week 3.",
-    ["Channels", "Message Queues", "Shared Memory", answer("Input / Output Primitives", ["I/O Primitives", "IO Primitives"]), answer("Remote Procedure Calls", ["RPC"])],
-    "These move information rather than only protecting resources.",
-    "Communication primitives include channels, message queues, shared memory, input/output primitives, and remote procedure calls."
-  ),
-  enumQuestion(
-    "Enumerate four characteristics of processes.",
-    ["Independent Execution", "Own Memory Space", "High Context-Switching Overhead", "IPC Communication"],
-    "A process is isolated and heavier than a thread.",
-    "Processes execute independently, have their own memory space, have high context-switching overhead, and communicate through IPC."
-  ),
-  enumQuestion(
-    "Enumerate four characteristics of threads.",
-    ["Shared Process Memory", "Lower Overhead", "Require Synchronization", "Faster Context Switching"],
-    "Threads are lightweight but need coordination.",
-    "Threads share process memory, have lower overhead, require synchronization, and context-switch faster than processes."
-  ),
-  enumQuestion(
-    "Enumerate the two central IPC models in the reviewer.",
-    ["Shared Memory", "Message Passing"],
-    "One uses a common region; one uses send and receive.",
-    "The central IPC models are shared memory and message passing."
-  ),
-  enumQuestion(
-    "Enumerate the three common shared memory architecture examples.",
-    [answer("SMP", ["Symmetric Multiprocessing"]), answer("UMA", ["Uniform Memory Access"]), answer("NUMA", ["Non-Uniform Memory Access"])],
-    "These are the shared-memory labels in the architecture notes.",
-    "Common shared memory architectures include SMP, UMA, and NUMA."
-  ),
-  enumQuestion(
-    "Enumerate the two common distributed memory architecture examples.",
-    ["Cluster Computing", "Grid Computing"],
-    "One is tightly coupled; one spans wider organizations or locations.",
-    "Common distributed memory architectures include cluster computing and grid computing."
-  ),
-  enumQuestion(
-    "Enumerate the four Flynn taxonomy categories.",
-    ["SISD", "SIMD", "MISD", "MIMD"],
-    "Use instruction streams and data streams.",
-    "Flynn taxonomy categories are SISD, SIMD, MISD, and MIMD."
-  ),
-  enumQuestion(
-    "Enumerate the three practical applications listed for concurrency and parallelism.",
-    ["Web Servers", "Data Processing", "Gaming"],
-    "The examples mention requests, datasets, and game subsystems.",
-    "Practical applications include web servers, data processing, and gaming."
-  ),
-  enumQuestion(
-    "Enumerate six benefits of parallel and distributed computing.",
-    ["Improved Performance", "Scalability", "Fault Tolerance", "Cost-Effectiveness", "Flexibility", "Handling Big Data"],
-    "Think speed, growth, reliability, cost, resources, and data scale.",
-    "Benefits include improved performance, scalability, fault tolerance, cost-effectiveness, flexibility, and handling big data."
-  ),
-  enumQuestion(
-    "Enumerate eight challenges of parallel and distributed computing.",
-    ["Complexity", "Communication Overhead", "Synchronization and Coordination", "Load Balancing", "Distributed Data Management", "Communication Latency", "Fault Management", "Scalability Challenges"],
-    "These are the long challenge list from the reviewer source.",
-    "The major challenges are complexity, communication overhead, synchronization and coordination, load balancing, distributed data management, communication latency, fault management, and scalability challenges."
-  ),
-  enumQuestion(
-    "Enumerate the Week 3 pitfalls that can break concurrent correctness or progress.",
-    ["Race Condition", "Deadlock", "Livelock"],
-    "One is timing-dependent; two are progress failures.",
-    "The key pitfalls are race conditions, deadlocks, and livelocks."
-  )
-];
-
-const identificationQuestions = [
-  idQuestion("What do you call an instance of a running program with its own memory space?", "Process", "Independent program instance.", "A process is a running program with its own memory space and resources."),
-  idQuestion("What is the smallest unit of execution inside a process?", "Thread", "It shares process memory.", "A thread is the smallest execution unit inside a process."),
-  idQuestion("What concept means managing multiple tasks during the same time period?", "Concurrency", "It can happen without true simultaneous execution.", "Concurrency deals with many tasks at once."),
-  idQuestion("What concept means tasks actually execute at the same time?", "Parallelism", "It needs multiple cores, processors, GPUs, or machines.", "Parallelism is true simultaneous execution."),
-  idQuestion("What model uses multiple independent computers collaborating across a network?", "Distributed Computing", "Think independent nodes.", "Distributed computing uses independent networked nodes."),
-  idQuestion("What IPC model communicates through a common memory region?", "Shared Memory", "It is usually the fastest IPC model.", "Shared memory communicates by reading and writing a shared region."),
-  idQuestion("What IPC model is based on send() and receive()?", "Message Passing", "It works well across separate address spaces.", "Message passing uses send and receive operations."),
-  idQuestion("What primitive gives exclusive access to a shared resource?", answer("Lock / Mutex", ["Lock", "Mutex", "Locks", "Mutexes"]), "Only one thread can hold it at a time.", "Locks or mutexes provide exclusive access."),
-  idQuestion("What synchronization primitive uses a counter for limited resources?", "Semaphore", "Think available resource count.", "A semaphore controls access using a counter."),
-  idQuestion("What primitive lets a thread wait until a condition becomes true?", "Condition Variable", "Usually used with a lock.", "A condition variable lets threads wait and be signaled."),
-  idQuestion("What higher-level synchronization abstraction encapsulates shared data and procedures?", "Monitor", "It wraps data plus controlled operations.", "A monitor encapsulates shared data and synchronized procedures."),
-  idQuestion("What signaling primitive lets one thread wait and another thread notify it?", "Event Wait Handle", "AutoResetEvent and ManualResetEvent are examples.", "Event wait handles are used for signaling between threads."),
-  idQuestion("What communication primitive passes messages between threads or processes?", "Channel", "Common in message-oriented concurrency.", "Channels pass messages."),
-  idQuestion("What primitive sends messages asynchronously while preserving order?", "Message Queue", "Queue is the clue.", "Message queues allow asynchronous ordered delivery."),
-  idQuestion("What communication technique executes a procedure on another machine?", answer("Remote Procedure Call", ["RPC"]), "The call appears local but runs remotely.", "RPC allows a process to invoke a procedure on another machine."),
-  idQuestion("What bug occurs when timing affects results due to unsynchronized shared data access?", "Race Condition", "Often simultaneous reads/writes.", "A race condition makes results depend on timing."),
-  idQuestion("What happens when tasks wait forever for each other to release resources?", "Deadlock", "Permanent waiting.", "Deadlock is a circular wait with no progress."),
-  idQuestion("What happens when tasks keep reacting to each other but make no progress?", "Livelock", "Active but stuck.", "Livelock means tasks are active but not progressing."),
-  idQuestion("What Java GUI toolkit is required in the multithreading lab?", "Java Swing", "It includes JFrame and JButton.", "The lab uses Java Swing."),
-  idQuestion("What Swing component represents the top-level application window?", "JFrame", "Frame is the clue.", "JFrame is the top-level Swing window."),
-  idQuestion("What Swing component groups controls inside a window?", "JPanel", "Panel is the clue.", "JPanel groups controls and layout areas."),
-  idQuestion("What Swing component displays static text?", "JLabel", "Label is the clue.", "JLabel displays labels or static text."),
-  idQuestion("What Swing component accepts single-line text input?", "JTextField", "Field is the clue.", "JTextField accepts single-line input."),
-  idQuestion("What Swing component creates a clickable action?", "JButton", "Button is the clue.", "JButton creates clickable actions."),
-  idQuestion("What Swing component displays tabular course or schedule data?", "JTable", "Table is the clue.", "JTable displays tabular data."),
-  idQuestion("What Swing component displays multi-line logs or summaries?", "JTextArea", "Area is the clue.", "JTextArea displays multi-line text."),
-  idQuestion("What Swing component can show process progress?", "JProgressBar", "Progress is the clue.", "JProgressBar shows progress."),
-  idQuestion("Which enrollment process inputs personal information?", "Registration", "It starts the workflow.", "Registration inputs the student's personal information."),
-  idQuestion("Which enrollment process computes the total tuition fee?", "Payment", "It uses lecture, laboratory, and miscellaneous fees.", "Payment computes the total tuition fee."),
-  idQuestion("Which enrollment process lists all courses enrolled by the student?", "Schedule", "It is the course list process.", "Schedule lists the student's enrolled courses."),
-  idQuestion("Which additional task displays the student's enrolled units?", "Assessment", "It has a matching thread name.", "Assessment displays enrolled units."),
-  idQuestion("What thread name is responsible for displaying enrolled units?", "AssessmentThread", "Assessment + Thread.", "AssessmentThread handles the assessment task."),
-  idQuestion("Which additional task verifies required personal information fields?", "Student Validation", "It checks before proceeding.", "Student Validation verifies required fields."),
-  idQuestion("What thread name verifies required personal information fields?", "ValidationThread", "Validation + Thread.", "ValidationThread checks required fields."),
-  idQuestion("Which additional task displays the final summary and status message?", "Enrollment Confirmation", "It confirms the enrollment.", "Enrollment Confirmation displays the final summary and status."),
-  idQuestion("What thread name handles the final enrollment confirmation?", "ConfirmationThread", "Confirmation + Thread.", "ConfirmationThread handles the confirmation task."),
-  idQuestion("What exact successful enrollment status message is required?", "Successfully Enrolled", "Two words.", "The required status message is Successfully Enrolled."),
-  idQuestion("What color represents Processing status?", "Yellow", "Processing is the warning-like color.", "Processing is Yellow."),
-  idQuestion("What color represents Completed status?", "Green", "Completed is the success color.", "Completed is Green."),
-  idQuestion("What color represents Error status?", "Red", "Error is the danger color.", "Error is Red."),
-  idQuestion("Which screen contains the personal information form and a processing ValidationThread?", "Student Registration Screen", "It is the first screen.", "The Student Registration screen shows the personal info form and ValidationThread status."),
-  idQuestion("Which screen contains the course table and total selected units?", "Subject Selection Screen", "It is where courses are selected.", "The Subject Selection screen shows course selection and units."),
-  idQuestion("Which screen contains fee breakdown and total tuition fee?", "Payment & Fees Screen", "Payment is in the name.", "The Payment & Fees screen shows fee breakdown and total tuition fee."),
-  idQuestion("Which screen summarizes student information, courses, schedules, and ConfirmationThread status?", "Student Dashboard", "It is the final dashboard.", "Student Dashboard summarizes the enrollment details."),
-  idQuestion("Which final dialog shows Successfully Enrolled and an OK button?", "Enrollment Success Dialog", "It appears after confirmation.", "Enrollment Success is the final dialog."),
-  idQuestion("What term means the computed total of lecture, laboratory, and miscellaneous fees?", "Total Tuition Fee", "It is calculated during Payment.", "Total tuition fee is the total of all fee components."),
-  idQuestion("What fee component covers lecture-related charges?", "Lecture Fee", "Lecture is in the name.", "Lecture fee is one tuition component."),
-  idQuestion("What fee component covers laboratory-related charges?", "Laboratory Fee", "Laboratory is in the name.", "Laboratory fee is one tuition component."),
-  idQuestion("What fee component covers other school charges in the lab calculation?", "Miscellaneous Fee", "Miscellaneous means other.", "Miscellaneous fee is one tuition component."),
-  idQuestion("What term means the total units selected by the student?", "Enrolled Units", "Assessment displays it.", "Enrolled units are displayed by Assessment."),
-  idQuestion("What term means recorded start and end times for processes?", "Timestamp", "It marks time.", "Timestamps show when each process starts and ends."),
-  idQuestion("What term means a displayed record of process activity?", "Process Log", "Log is the clue.", "A process log records process activity."),
-  idQuestion("What GUI area displays each thread's current state?", "Thread Status Panel", "It is a separate panel.", "The thread status panel shows each thread's status."),
-  idQuestion("What technique keeps validation, assessment, and confirmation separate from the main UI flow?", "Multithreading", "It uses multiple threads.", "Multithreading separates background tasks from the main UI flow."),
-  idQuestion("Which memory architecture gives all processors equal access to memory and I/O devices?", answer("Symmetric Multiprocessing", ["SMP"]), "All processors are symmetric.", "SMP gives processors equal access to memory and I/O."),
-  idQuestion("Which memory architecture gives roughly equal access time to any memory location?", answer("Uniform Memory Access", ["UMA"]), "Uniform is the clue.", "UMA provides uniform memory access time."),
-  idQuestion("Which memory architecture has access time that varies by memory bank proximity?", answer("Non-Uniform Memory Access", ["NUMA"]), "Non-uniform is the clue.", "NUMA has non-uniform access latency."),
-  idQuestion("What hybrid memory model gives the illusion of shared memory across distributed nodes?", answer("Distributed Shared Memory", ["DSM"]), "Physical memory is distributed.", "DSM provides a shared-memory illusion over distributed memory."),
-  idQuestion("Which MapReduce phase splits input into chunks for parallel processing?", "Map Phase", "Map comes first.", "The Map phase splits and processes chunks in parallel."),
-  idQuestion("Which MapReduce phase combines intermediate results?", "Reduce Phase", "Reduce aggregates.", "The Reduce phase combines intermediate results."),
-  idQuestion("Which Hadoop component stores data across distributed nodes?", "HDFS", "It is Hadoop's file system.", "HDFS stores data across distributed nodes."),
-  idQuestion("Which Flynn category is single instruction, single data?", "SISD", "Classic serial.", "SISD means Single Instruction, Single Data."),
-  idQuestion("Which Flynn category is single instruction, multiple data?", "SIMD", "GPU-style same operation on many data items.", "SIMD means Single Instruction, Multiple Data."),
-  idQuestion("Which Flynn category is multiple instruction, single data?", "MISD", "Rare category.", "MISD means Multiple Instruction, Single Data."),
-  idQuestion("Which Flynn category is multiple instruction, multiple data?", "MIMD", "Common in multicore and clusters.", "MIMD means Multiple Instruction, Multiple Data.")
-];
-
-const practiceModes = [
-  { id: "enumeration", title: "Enumeration First", meta: `${enumerationQuestions.length} prompts`, desc: "List-style questions for processes, components, colors, primitives, benefits, and challenges.", build: () => shuffle([...enumerationQuestions]) },
-  { id: "identification", title: "Full Identification", meta: `${identificationQuestions.length} prompts`, desc: "Type the exact term, thread name, screen, color, architecture, or primitive.", build: () => shuffle([...identificationQuestions]) },
-  { id: "mixed", title: "Mixed Random", meta: "50 prompts", desc: "Randomly combines enumeration and identification, like a real short-answer drill.", build: () => shuffle([...enumerationQuestions, ...identificationQuestions]).slice(0, 50) }
-];
-
 const quizModes = [
   { id: "setA", title: "Set A", meta: "25 questions", desc: "Original Set A with corrected answer-key contradictions.", build: () => shuffle([...setA]) },
   { id: "setB", title: "Set B", meta: "25 questions", desc: "Original Set B with corrected answer-key contradictions.", build: () => shuffle([...setB]) },
@@ -2139,14 +1673,6 @@ let flashDeck = [];
 let flashIndex = 0;
 let flashFlipped = false;
 let quizState = {
-  mode: null,
-  questions: [],
-  index: 0,
-  score: 0,
-  answered: false,
-  misses: []
-};
-let practiceState = {
   mode: null,
   questions: [],
   index: 0,
@@ -2341,241 +1867,6 @@ function bindFlash() {
   });
 }
 
-function answerLabel(item) {
-  return item.label;
-}
-
-function canonical(value) {
-  return String(value)
-    .normalize("NFKD")
-    .toLowerCase()
-    .replaceAll("&", "and")
-    .replace(/[^a-z0-9]/g, "");
-}
-
-function splitTypedAnswers(raw) {
-  return String(raw)
-    .split(/\n|,|;|\|/)
-    .map(part => part.replace(/^\s*\d+[\).\-\s]+/, "").trim())
-    .filter(Boolean);
-}
-
-function matchesAnyVariant(raw, answerItem, strict = false) {
-  const rawCanon = canonical(raw);
-  const pieces = splitTypedAnswers(raw).map(canonical).filter(Boolean);
-  const variants = answerItem.variants.map(canonical).filter(Boolean);
-  return variants.some(variant => {
-    if (!variant) return false;
-    if (strict) return rawCanon === variant || rawCanon.includes(variant);
-    return rawCanon.includes(variant) || pieces.some(piece => piece === variant || piece.includes(variant));
-  });
-}
-
-function gradePracticeAnswer(item, raw) {
-  if (item.type === "enumeration") {
-    const found = item.answers.filter(answerItem => matchesAnyVariant(raw, answerItem));
-    const missing = item.answers.filter(answerItem => !found.includes(answerItem));
-    return {
-      correct: missing.length === 0,
-      found,
-      missing,
-      detail: `${found.length} / ${item.answers.length} found`
-    };
-  }
-  const correct = item.answers.some(answerItem => matchesAnyVariant(raw, answerItem, true));
-  return {
-    correct,
-    found: correct ? item.answers : [],
-    missing: correct ? [] : item.answers,
-    detail: correct ? "Correct identification" : "Not matched"
-  };
-}
-
-function correctAnswerText(item) {
-  return item.answers.map(answerLabel).join(item.type === "enumeration" ? ", " : " / ");
-}
-
-function renderAnswerTokens(item, result) {
-  if (item.type !== "enumeration") return "";
-  const foundSet = new Set(result.found.map(answerLabel));
-  return `
-    <div class="answer-tokens">
-      ${item.answers.map(answerItem => {
-        const label = answerLabel(answerItem);
-        const status = foundSet.has(label) ? "found" : "missed";
-        return `<span class="answer-token ${status}">${escapeHtml(label)}</span>`;
-      }).join("")}
-    </div>
-  `;
-}
-
-function renderPracticeFeedback(item, result, revealed = false) {
-  const fb = document.getElementById("practice-feedback");
-  fb.style.display = "block";
-  const lead = revealed
-    ? "Answer shown."
-    : result.correct
-      ? "Correct."
-      : "Review this one.";
-  const missed = result.missing.length
-    ? `<br>Missing: ${escapeHtml(result.missing.map(answerLabel).join(", "))}`
-    : "";
-  fb.innerHTML = `
-    <b>${lead}</b> ${escapeHtml(result.detail)}. ${escapeHtml(item.exp)}${missed}
-    ${renderAnswerTokens(item, result)}
-    <br><b>Correct answer:</b> ${escapeHtml(correctAnswerText(item))}
-  `;
-}
-
-function renderPracticeModes() {
-  document.getElementById("practice-modes").innerHTML = practiceModes.map(mode => `
-    <button class="mode-card" data-mode="${mode.id}">
-      <span>
-        <span class="mode-title">${escapeHtml(mode.title)}</span>
-        <span class="mode-meta">${escapeHtml(mode.meta)}</span>
-      </span>
-      <span class="mode-desc">${escapeHtml(mode.desc)}</span>
-    </button>
-  `).join("");
-  document.querySelectorAll("#practice-modes .mode-card").forEach(card => {
-    card.addEventListener("click", () => startPractice(card.dataset.mode));
-  });
-}
-
-function startPractice(modeId) {
-  const mode = practiceModes.find(item => item.id === modeId);
-  practiceState = {
-    mode,
-    questions: mode.build(),
-    index: 0,
-    score: 0,
-    answered: false,
-    misses: []
-  };
-  document.querySelectorAll("#practice-modes .mode-card").forEach(card => card.classList.toggle("active", card.dataset.mode === modeId));
-  document.getElementById("practice-panel").style.display = "block";
-  document.getElementById("practice-result").style.display = "none";
-  renderPracticeQuestion();
-}
-
-function renderPracticeQuestion() {
-  const state = practiceState;
-  if (!state.mode) return;
-  if (state.index >= state.questions.length) {
-    showPracticeResult();
-    return;
-  }
-  const item = state.questions[state.index];
-  state.answered = false;
-  const progress = Math.round((state.index / state.questions.length) * 100);
-  document.getElementById("practice-progress").style.width = progress + "%";
-  document.getElementById("practice-meta").textContent = `${state.mode.title} | ${item.type === "enumeration" ? "Enumeration" : "Identification"} ${state.index + 1} of ${state.questions.length}`;
-  document.getElementById("practice-question").textContent = item.prompt;
-  document.getElementById("practice-hint").textContent = item.hint || "";
-  document.getElementById("practice-feedback").style.display = "none";
-  document.getElementById("practice-feedback").innerHTML = "";
-  document.getElementById("practice-score").textContent = `Score: ${state.score}`;
-  document.getElementById("practice-show").disabled = false;
-  document.getElementById("practice-submit").disabled = false;
-  document.getElementById("practice-submit").textContent = "Check Answer";
-  const expected = item.type === "enumeration" ? `${item.answers.length} expected items` : "Type the exact term";
-  document.getElementById("practice-answer-area").innerHTML = item.type === "enumeration"
-    ? `<textarea class="text-answer" id="practice-input" placeholder="Type answers here. Use one line, commas, or semicolons. (${escapeHtml(expected)})"></textarea>`
-    : `<input class="text-answer" id="practice-input" type="text" autocomplete="off" placeholder="${escapeHtml(expected)}">`;
-  const input = document.getElementById("practice-input");
-  input.focus({ preventScroll: true });
-  input.addEventListener("keydown", event => {
-    if (item.type === "identification" && event.key === "Enter") {
-      event.preventDefault();
-      submitPracticeAnswer();
-    }
-  });
-}
-
-function submitPracticeAnswer() {
-  if (!practiceState.mode) {
-    startPractice("enumeration");
-    return;
-  }
-  if (practiceState.answered) {
-    practiceState.index++;
-    renderPracticeQuestion();
-    return;
-  }
-  const item = practiceState.questions[practiceState.index];
-  const raw = document.getElementById("practice-input").value.trim();
-  if (!raw) {
-    const fb = document.getElementById("practice-feedback");
-    fb.style.display = "block";
-    fb.innerHTML = "<b>Type an answer first.</b> You can also use Show Answer if you are stuck.";
-    return;
-  }
-  const result = gradePracticeAnswer(item, raw);
-  practiceState.answered = true;
-  if (result.correct) {
-    practiceState.score++;
-  } else {
-    practiceState.misses.push({ item, result, raw });
-  }
-  renderPracticeFeedback(item, result);
-  document.getElementById("practice-score").textContent = `Score: ${practiceState.score}`;
-  document.getElementById("practice-show").disabled = true;
-  document.getElementById("practice-submit").textContent = practiceState.index === practiceState.questions.length - 1 ? "Finish" : "Next";
-}
-
-function showPracticeAnswer() {
-  if (!practiceState.mode || practiceState.answered) return;
-  const item = practiceState.questions[practiceState.index];
-  const result = {
-    correct: false,
-    found: [],
-    missing: item.answers,
-    detail: item.type === "enumeration" ? `0 / ${item.answers.length} found` : "Answer revealed"
-  };
-  practiceState.answered = true;
-  practiceState.misses.push({ item, result, raw: "" });
-  renderPracticeFeedback(item, result, true);
-  document.getElementById("practice-show").disabled = true;
-  document.getElementById("practice-submit").disabled = false;
-  document.getElementById("practice-submit").textContent = practiceState.index === practiceState.questions.length - 1 ? "Finish" : "Next";
-}
-
-function showPracticeResult() {
-  const state = practiceState;
-  const total = state.questions.length;
-  const pct = Math.round((state.score / total) * 100);
-  document.getElementById("practice-progress").style.width = "100%";
-  document.getElementById("practice-panel").style.display = "none";
-  document.getElementById("practice-result").style.display = "block";
-  document.getElementById("practice-result-num").textContent = `${state.score} / ${total}`;
-  const message = pct >= 90
-    ? "Excellent recall. Keep one final pass on the enumeration lists."
-    : pct >= 75
-      ? "Strong. Repeat the missed items once more before the quiz."
-      : pct >= 60
-        ? "You are close. Focus on exact thread names, Swing components, colors, and process lists."
-        : "Go back to the Week 3-4 study checklist, then redo Enumeration First.";
-  document.getElementById("practice-result-msg").textContent = `${pct}% - ${message}`;
-  const misses = state.misses.slice(0, 12);
-  document.getElementById("practice-review-list").innerHTML = misses.length
-    ? misses.map(({ item, raw }) => `
-        <div class="review-item">
-          <b>${escapeHtml(item.type === "enumeration" ? "Enumeration" : "Identification")}:</b> ${escapeHtml(item.prompt)}<br>
-          ${raw ? `Your answer: ${escapeHtml(raw)}<br>` : ""}
-          Correct answer: ${escapeHtml(correctAnswerText(item))}
-        </div>
-      `).join("")
-    : `<div class="review-item"><b>No misses.</b> Your typed recall is in great shape.</div>`;
-}
-
-function bindPractice() {
-  document.getElementById("practice-submit").addEventListener("click", submitPracticeAnswer);
-  document.getElementById("practice-show").addEventListener("click", showPracticeAnswer);
-  document.getElementById("practice-restart").addEventListener("click", () => {
-    if (practiceState.mode) startPractice(practiceState.mode.id);
-  });
-}
-
 function renderQuizModes() {
   document.getElementById("quiz-modes").innerHTML = quizModes.map(mode => `
     <button class="mode-card" data-mode="${mode.id}">
@@ -2586,7 +1877,7 @@ function renderQuizModes() {
       <span class="mode-desc">${escapeHtml(mode.desc)}</span>
     </button>
   `).join("");
-  document.querySelectorAll("#quiz-modes .mode-card").forEach(card => {
+  document.querySelectorAll(".mode-card").forEach(card => {
     card.addEventListener("click", () => startQuiz(card.dataset.mode));
   });
 }
@@ -2601,7 +1892,7 @@ function startQuiz(modeId) {
     answered: false,
     misses: []
   };
-  document.querySelectorAll("#quiz-modes .mode-card").forEach(card => card.classList.toggle("active", card.dataset.mode === modeId));
+  document.querySelectorAll(".mode-card").forEach(card => card.classList.toggle("active", card.dataset.mode === modeId));
   document.getElementById("quiz-panel").style.display = "block";
   document.getElementById("quiz-result").style.display = "none";
   renderQuestion();
@@ -2716,8 +2007,6 @@ function init() {
   buildFlashDeck();
   bindFlash();
   renderFlash();
-  renderPracticeModes();
-  bindPractice();
   renderQuizModes();
   bindQuiz();
   document.getElementById("stat-gloss").textContent = glossary.length;
