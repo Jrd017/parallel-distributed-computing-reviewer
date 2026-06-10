@@ -5,6 +5,7 @@ Reviewer for shared-memory programming, message-passing programming, data parall
 Includes:
 
 - Study guide
+- Glossary
 - Comparison tables
 - Algorithm technique cards
 - Big-O growth guide

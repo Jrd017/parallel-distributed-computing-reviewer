@@ -515,6 +515,44 @@
 
   .quick-list { display: grid; gap: 8px; }
 
+  .glossary-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .gloss-entry {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+
+  .gloss-term {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-weight: 760;
+    letter-spacing: -.015em;
+    margin-bottom: 5px;
+  }
+
+  .gloss-tag {
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 3px 7px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .gloss-def {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
   @media (max-width: 980px) {
     .layout { display: block; }
     .sidebar {
@@ -563,7 +601,8 @@
       <button class="nav-item" onclick="showSection('algorithms', this)"><span class="nav-num">03</span><span>Algorithms</span></button>
       <button class="nav-item" onclick="showSection('complexity', this)"><span class="nav-num">04</span><span>Complexity</span></button>
       <button class="nav-item" onclick="showSection('diagrams', this)"><span class="nav-num">05</span><span>Diagrams</span></button>
-      <button class="nav-item" onclick="showSection('quiz', this)"><span class="nav-num">06</span><span>Quiz</span></button>
+      <button class="nav-item" onclick="showSection('glossary', this)"><span class="nav-num">06</span><span>Glossary</span></button>
+      <button class="nav-item" onclick="showSection('quiz', this)"><span class="nav-num">07</span><span>Quiz</span></button>
     </nav>
     <div class="sidebar-footer">3 sets x 50 MCQ<br>tricky + scenario based</div>
   </aside>
@@ -761,6 +800,17 @@
         <div class="diagram-list" id="diagram-list"></div>
       </section>
 
+      <section class="section" id="section-glossary">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Glossary</h2>
+            <p class="page-sub">Quick definitions for the terms that show up across the study guide and the three quiz sets.</p>
+          </div>
+          <div class="pill" id="glossary-total">0 terms</div>
+        </div>
+        <div class="glossary-grid" id="glossary-list"></div>
+      </section>
+
       <section class="section" id="section-quiz">
         <div class="page-head">
           <div>
@@ -818,6 +868,74 @@ const diagrams = [
   ["Backtracking", "Try, fail, and retreat to a previous decision point.", "algorithm", ["Try candidate", "Check constraints", "Move forward if valid", "Backtrack if invalid"]],
   ["Branch and Bound", "Optimization by exploring and pruning.", "algorithm", ["Branch possible solutions", "Compute bound", "Prune weak paths", "Keep best solution"]],
   ["Complexity Recognition", "Fast pattern matching for quiz questions.", "Big O", ["Direct access O(1)", "Halving O(log n)", "One pass O(n)", "Sorting O(n log n)", "Nested pairs O(n^2)"]]
+];
+
+const glossaryTerms = [
+  ["Parallel Programming Model", "A framework or paradigm for executing processes simultaneously across multiple computing resources.", "core"],
+  ["High-Performance Computing (HPC)", "Computing that uses powerful or parallel resources to process large workloads efficiently.", "core"],
+  ["Shared-Memory Programming", "A parallel model where multiple threads or processes access a common memory space.", "model"],
+  ["Shared Memory", "A memory region or address space that multiple threads can read from and write to.", "model"],
+  ["Thread", "A lightweight execution unit that can run within a process and share that process memory.", "model"],
+  ["Process", "An independent running program instance, usually with its own memory space.", "model"],
+  ["Multithreading", "Using multiple threads within one process, commonly sharing the same memory space.", "model"],
+  ["Multiprocessing", "Running multiple independent processes; in this lesson, it may still be discussed with shared memory when processes share a memory region.", "model"],
+  ["Synchronization", "Coordination that controls when threads or processes access shared resources.", "sync"],
+  ["Lock", "A synchronization mechanism that allows only one thread to access a protected section at a time.", "sync"],
+  ["Semaphore", "A synchronization mechanism that controls access using a counter for available resources.", "sync"],
+  ["Barrier", "A synchronization point where threads wait until all participating threads arrive.", "sync"],
+  ["Race Condition", "A bug where the result depends on unpredictable timing of concurrent access to shared data.", "sync"],
+  ["Data Inconsistency", "Incorrect or conflicting data caused by unmanaged concurrent updates.", "sync"],
+  ["Synchronization Overhead", "Extra cost introduced by coordinating threads or processes.", "performance"],
+  ["Scalability", "The ability of a program or system to keep benefiting as more processing resources are added.", "performance"],
+  ["Contention", "Competition among threads or processes for the same shared resource.", "performance"],
+  ["Message-Passing Programming", "A parallel model where independent processes communicate by explicitly sending and receiving messages.", "model"],
+  ["Message Passing", "Communication by exchanging messages containing data, commands, or synchronization signals.", "model"],
+  ["Asynchronous Communication", "Communication where a process may continue execution while waiting for a message.", "model"],
+  ["Explicit Synchronization", "Synchronization that the programmer directly expresses, such as waiting for a message.", "sync"],
+  ["Point-to-Point Communication", "Message passing from one specific sender to one specific receiver.", "model"],
+  ["Collective Communication", "Group message operations such as broadcast, reduce, or gather.", "model"],
+  ["Broadcast", "A collective operation where one process sends data to all participating processes.", "model"],
+  ["Reduce", "A collective operation that combines values from many processes into a result.", "model"],
+  ["Gather", "A collective operation that collects data from multiple processes.", "model"],
+  ["MPI", "Message Passing Interface, a widely used standard for message-passing programs in HPC.", "tool"],
+  ["Open MPI", "An implementation of MPI used for message-passing programs.", "tool"],
+  ["OpenMP", "A common framework for shared-memory parallel programming on multi-core systems.", "tool"],
+  ["Intel TBB", "Intel Threading Building Blocks, a C++ library for task-based parallelism.", "tool"],
+  ["Data Parallelism", "A technique where the same operation is applied to different partitions of a dataset at the same time.", "parallelism"],
+  ["SIMD", "Single Instruction, Multiple Data; one instruction applied to multiple data elements.", "parallelism"],
+  ["Load Balancing", "Evenly distributing work so processing units remain busy and no unit becomes a bottleneck.", "performance"],
+  ["Task Parallelism", "A technique where different independent tasks execute concurrently.", "parallelism"],
+  ["Dynamic Load Balancing", "Adjusting task distribution at runtime when tasks have different durations or complexity.", "performance"],
+  ["Task-Based Parallelism", "A style where developers define tasks and dependencies while the framework schedules execution.", "parallelism"],
+  ["Parallel Loops", "Loop iterations executed concurrently when iterations are independent.", "parallelism"],
+  ["Parallel Recursive Algorithm", "A recursive algorithm where recursive calls may be executed as parallel tasks.", "parallelism"],
+  ["Divide and Conquer", "A design technique using Divide -> Conquer -> Combine.", "algorithm"],
+  ["Greedy Method", "An optimization method that chooses the best-looking current option and does not reconsider it.", "algorithm"],
+  ["Dynamic Programming", "An optimization method that solves subproblems and reuses stored results.", "algorithm"],
+  ["Backtracking", "A technique that tries a candidate solution and retreats when the path fails constraints.", "algorithm"],
+  ["Branch and Bound", "An optimization technique that searches solution space and prunes paths using bounds.", "algorithm"],
+  ["Linear Programming", "Optimization with a linear objective function and linear constraints.", "algorithm"],
+  ["Time Complexity", "A measure of how runtime grows as input size grows.", "complexity"],
+  ["Space Complexity", "A measure of how memory use grows as input size grows.", "complexity"],
+  ["Big-O", "An upper-bound notation often used for worst-case-style growth.", "complexity"],
+  ["Big-Omega", "A lower-bound notation for minimum growth.", "complexity"],
+  ["Big-Theta", "A tight-bound notation that gives both upper and lower bounds.", "complexity"],
+  ["O(1)", "Constant complexity; work or memory does not grow with input size.", "complexity"],
+  ["O(log n)", "Logarithmic complexity; often caused by repeatedly halving the problem.", "complexity"],
+  ["O(n)", "Linear complexity; one pass or proportional growth with input size.", "complexity"],
+  ["O(n log n)", "Log-linear complexity; common in efficient sorting algorithms.", "complexity"],
+  ["O(n^2)", "Quadratic complexity; common with nested loops over pairs.", "complexity"],
+  ["O(n^3)", "Cubic complexity; common with three nested loops over input.", "complexity"],
+  ["O(2^n)", "Exponential complexity; common when exploring subsets or binary choices.", "complexity"],
+  ["O(n!)", "Factorial complexity; common when exploring permutations.", "complexity"],
+  ["Cluster Computing", "Interconnected computers working together as a single system, often for HPC.", "distributed"],
+  ["Grid Computing", "Resource sharing across multiple organizations or locations over a wide area.", "distributed"],
+  ["Client-Server Architecture", "A model where clients request services from centralized servers.", "distributed"],
+  ["Peer-to-Peer Architecture", "A model where each node can act as both client and server.", "distributed"],
+  ["MapReduce", "A distributed processing model with Map and Reduce phases for large datasets.", "distributed"],
+  ["Map Phase", "The MapReduce phase that splits and processes data chunks in parallel.", "distributed"],
+  ["Reduce Phase", "The MapReduce phase that combines or aggregates intermediate results.", "distributed"],
+  ["Fault Tolerance", "The ability to continue operating despite some component failures.", "distributed"]
 ];
 
 function q(prompt, answer, wrong, explanation, tag) {
@@ -1032,6 +1150,16 @@ function renderDiagrams() {
   `).join("");
 }
 
+function renderGlossary() {
+  document.getElementById("glossary-total").textContent = `${glossaryTerms.length} terms`;
+  document.getElementById("glossary-list").innerHTML = glossaryTerms.map(item => `
+    <article class="gloss-entry">
+      <div class="gloss-term">${item[0]}<span class="gloss-tag">${item[2]}</span></div>
+      <div class="gloss-def">${item[1]}</div>
+    </article>
+  `).join("");
+}
+
 function renderQuizPicker() {
   const labels = {
     A: ["Set A", "Foundations and definitions"],
@@ -1144,6 +1272,7 @@ function showResult() {
 function init() {
   renderAlgorithms();
   renderDiagrams();
+  renderGlossary();
   renderQuizPicker();
   startSet("A");
   document.getElementById("quiz-total").textContent = `${sets.A.length + sets.B.length + sets.C.length} MCQ`;
