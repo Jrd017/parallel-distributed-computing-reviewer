@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel Programming Models Reviewer</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111315;
+    --paper: #f7f8f9;
+    --panel: #ffffff;
+    --soft: #eef1f4;
+    --line: #dfe4ea;
+    --muted: #667085;
+    --accent: #126b61;
+    --accent-2: #244c9a;
+    --warn: #a05a00;
+    --bad: #a4262c;
+    --good: #177245;
+    --shadow: 0 18px 48px rgba(17, 24, 39, .08);
+    --radius: 8px;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  button { font: inherit; }
+
+  .layout { min-height: 100vh; display: flex; }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 260px;
+    padding: 22px 14px;
+    background: #0f1113;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+  }
+
+  .brand {
+    padding: 4px 10px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    margin-bottom: 12px;
+  }
+
+  .brand-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #8b949e;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .brand h1 {
+    font-size: 20px;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    font-weight: 700;
+  }
+
+  .brand p {
+    color: #a0a8b2;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+
+  .nav { display: grid; gap: 6px; }
+
+  .nav-item {
+    border: 0;
+    background: transparent;
+    color: #a0a8b2;
+    padding: 10px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .nav-item:hover, .nav-item.active { background: rgba(255,255,255,.08); color: #fff; }
+  .nav-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #777;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 5px;
+    min-width: 26px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,.1);
+    padding: 16px 10px 0;
+    color: #767f89;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .main {
+    width: 100%;
+    margin-left: 260px;
+    padding: 34px clamp(18px, 4vw, 56px) 54px;
+  }
+
+  .content { max-width: 1160px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .page-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .page-title {
+    font-size: clamp(27px, 4vw, 44px);
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    font-weight: 760;
+    max-width: 780px;
+  }
+
+  .page-sub {
+    max-width: 820px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .pill {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+
+  .stat {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .stat span {
+    display: block;
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  .stat strong {
+    font-size: 32px;
+    letter-spacing: -.035em;
+    line-height: 1;
+  }
+
+  .section-title {
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 28px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+  .card, .band, .quiz-box, .diagram-panel {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: var(--radius);
+  }
+
+  .card { padding: 17px; }
+  .band { padding: 20px; box-shadow: var(--shadow); margin-bottom: 14px; }
+
+  .card h3, .band h3 {
+    font-size: 17px;
+    letter-spacing: -.02em;
+    margin-bottom: 7px;
+  }
+
+  .card p, .band p { color: var(--muted); font-size: 14px; }
+
+  .card ul, .band ul { list-style: none; margin-top: 10px; display: grid; gap: 8px; }
+  .card li, .band li { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 14px; }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    flex: 0 0 auto;
+    margin-top: 8px;
+  }
+
+  .dot.blue { background: var(--accent-2); }
+  .dot.warn { background: var(--warn); }
+
+  .compare {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    font-size: 14px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--soft);
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: .08em;
+  }
+
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; }
+
+  .diagram-list { display: grid; gap: 14px; }
+  .diagram-panel { padding: 16px; }
+
+  .diagram-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .diagram-head h3 { font-size: 17px; letter-spacing: -.02em; }
+  .diagram-head p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .phase-row { display: flex; align-items: stretch; gap: 8px; flex-wrap: wrap; }
+
+  .phase-step {
+    flex: 1 1 128px;
+    border: 1px solid var(--line);
+    background: #fbfcfd;
+    border-radius: 7px;
+    padding: 10px;
+    min-height: 66px;
+  }
+
+  .phase-step small {
+    display: block;
+    font-family: var(--mono);
+    color: var(--muted);
+    font-size: 10px;
+    margin-bottom: 5px;
+  }
+
+  .phase-step strong {
+    font-size: 13px;
+    line-height: 1.25;
+    display: block;
+  }
+
+  .phase-arrow {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .complexity-wrap {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  .chart {
+    min-height: 360px;
+    padding: 14px;
+  }
+
+  .chart svg { width: 100%; height: 330px; display: block; }
+  .axis { stroke: #17202a; stroke-width: 2; }
+  .curve { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .label { font: 12px var(--mono); fill: #344054; }
+  .small-label { font: 10px var(--mono); fill: #667085; }
+
+  .ladder { display: grid; gap: 8px; }
+  .ladder-row {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: 7px;
+    padding: 10px;
+  }
+
+  .ladder-row strong { font-family: var(--mono); font-size: 13px; }
+  .ladder-row span { color: var(--muted); font-size: 13px; }
+
+  .quiz-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .set-btn, .btn {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 10px 13px;
+    cursor: pointer;
+  }
+
+  .set-btn {
+    min-width: 178px;
+    text-align: left;
+  }
+
+  .set-btn:hover, .btn:hover { border-color: #9aa6b2; background: #fdfefe; }
+  .set-btn.active, .btn.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  .set-btn strong { display: block; font-size: 15px; }
+  .set-btn span { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .set-btn.active span { color: #cfd5dc; }
+
+  .quiz-box { padding: 20px; }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .progress {
+    height: 4px;
+    background: var(--soft);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+
+  .progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width .25s ease;
+  }
+
+  .question {
+    font-size: clamp(19px, 2.1vw, 25px);
+    line-height: 1.28;
+    letter-spacing: -.025em;
+    margin-bottom: 16px;
+    max-width: 920px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    border-radius: 999px;
+    padding: 4px 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .options { display: grid; gap: 9px; }
+
+  .option {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 12px 13px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    min-height: 54px;
+  }
+
+  .option:hover:not(:disabled) { border-color: #9aa6b2; background: #fbfcfd; }
+  .option:disabled { cursor: default; }
+  .option.correct { border-color: rgba(23, 114, 69, .45); background: #ecfdf3; }
+  .option.wrong { border-color: rgba(164, 38, 44, .45); background: #fff1f1; }
+
+  .letter {
+    height: 26px;
+    width: 26px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .explain {
+    display: none;
+    margin-top: 14px;
+    border-left: 4px solid var(--accent);
+    background: #f1fbf8;
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: #344054;
+    font-size: 14px;
+  }
+
+  .explain b { color: var(--ink); }
+  .explain.wrong { border-left-color: var(--bad); background: #fff7f7; }
+
+  .quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .result {
+    display: none;
+    text-align: center;
+    padding: 34px 18px;
+  }
+
+  .result-score {
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+  }
+
+  .miss-list {
+    margin-top: 18px;
+    display: grid;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .miss-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px;
+    background: #fff;
+  }
+
+  .miss-item strong { display: block; margin-bottom: 5px; }
+  .miss-item span { color: var(--muted); font-size: 13px; }
+
+  .quick-list { display: grid; gap: 8px; }
+
+  @media (max-width: 980px) {
+    .layout { display: block; }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: auto;
+      padding: 12px;
+    }
+    .brand { padding: 0 4px 10px; margin-bottom: 8px; }
+    .brand h1 { font-size: 17px; }
+    .brand p, .sidebar-footer { display: none; }
+    .nav { display: flex; overflow-x: auto; padding-bottom: 2px; }
+    .nav-item { flex: 0 0 auto; white-space: nowrap; padding: 9px 10px; }
+    .main { margin-left: 0; padding-top: 22px; }
+    .complexity-wrap { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 700px) {
+    body { font-size: 14px; }
+    .main { padding: 18px 14px 42px; }
+    .page-head { display: block; }
+    .pill { display: inline-flex; margin-top: 12px; }
+    .stats, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .band, .quiz-box { padding: 16px; }
+    .quiz-actions { align-items: stretch; flex-direction: column; }
+    .quiz-actions .btn { width: 100%; min-height: 42px; }
+    .option { grid-template-columns: 26px 1fr; padding: 11px; }
+    .phase-step { flex-basis: calc(50% - 18px); }
+    .phase-arrow { min-width: 18px; }
+    .chart svg { height: 260px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-kicker">PDC Reviewer</div>
+      <h1>Parallel Programming Models</h1>
+      <p>Shared memory, message passing, data/task parallelism, algorithm design, and complexity.</p>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" onclick="showSection('study', this)"><span class="nav-num">01</span><span>Study Guide</span></button>
+      <button class="nav-item" onclick="showSection('models', this)"><span class="nav-num">02</span><span>Models</span></button>
+      <button class="nav-item" onclick="showSection('algorithms', this)"><span class="nav-num">03</span><span>Algorithms</span></button>
+      <button class="nav-item" onclick="showSection('complexity', this)"><span class="nav-num">04</span><span>Complexity</span></button>
+      <button class="nav-item" onclick="showSection('diagrams', this)"><span class="nav-num">05</span><span>Diagrams</span></button>
+      <button class="nav-item" onclick="showSection('quiz', this)"><span class="nav-num">06</span><span>Quiz</span></button>
+    </nav>
+    <div class="sidebar-footer">3 sets x 50 MCQ<br>tricky + scenario based</div>
+  </aside>
+
+  <main class="main">
+    <div class="content">
+      <section class="section active" id="section-study">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Reviewer for shared memory, message passing, parallelism types, algorithm design, and complexity.</h2>
+            <p class="page-sub">Use the study guide first, then take Set A, Set B, and Set C. The questions are intentionally tricky and scenario-based, with explanations shown after every answer.</p>
+          </div>
+          <div class="pill">150 multiple-choice questions</div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>quiz sets</span><strong>3</strong></div>
+          <div class="stat"><span>questions per set</span><strong>50</strong></div>
+          <div class="stat"><span>core models</span><strong>4</strong></div>
+          <div class="stat"><span>algorithm techniques</span><strong>6</strong></div>
+        </div>
+
+        <h3 class="section-title">High-Yield Study Order</h3>
+        <div class="grid-2">
+          <article class="card">
+            <h3>1. Separate the models first</h3>
+            <p>Shared memory means threads/processes communicate through the same memory space. Message passing means independent processes exchange explicit messages across separate memory spaces.</p>
+            <ul>
+              <li><span class="dot"></span><span>Shared memory trap: fast communication, but race conditions and synchronization overhead.</span></li>
+              <li><span class="dot blue"></span><span>Message passing trap: scalable and distributed, but communication patterns and debugging are harder.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>2. Decide data vs task parallelism</h3>
+            <p>Data parallelism applies the same operation to partitions of a dataset. Task parallelism executes different independent tasks at the same time.</p>
+            <ul>
+              <li><span class="dot"></span><span>Pixel filters, matrix operations, signal processing, and ML batches usually point to data parallelism.</span></li>
+              <li><span class="dot blue"></span><span>Independent services, recursive branches, background jobs, and mixed operations usually point to task parallelism.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>3. Memorize algorithm technique keywords</h3>
+            <p>Divide and conquer divides, solves recursively, then combines. Greedy chooses the best immediate option. Dynamic programming stores and reuses overlapping subproblem results.</p>
+            <ul>
+              <li><span class="dot"></span><span>Backtracking tries a possible answer, retreats when it fails, then tries another option.</span></li>
+              <li><span class="dot blue"></span><span>Branch and bound searches solution space while pruning paths that cannot beat the current best.</span></li>
+              <li><span class="dot warn"></span><span>Linear programming optimizes a linear objective under linear constraints.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>4. Use complexity as the final filter</h3>
+            <p>When two answers both sound possible, check the growth clue. Binary search means O(log n), nested pair loops mean O(n^2), sorting often means O(n log n), and direct access often means O(1).</p>
+            <ul>
+              <li><span class="dot"></span><span>Big-O: upper bound or worst-case style ceiling.</span></li>
+              <li><span class="dot blue"></span><span>Big-Omega: lower bound or best-case style floor.</span></li>
+              <li><span class="dot warn"></span><span>Big-Theta: tight bound, both upper and lower.</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <h3 class="section-title">Exam Traps</h3>
+        <div class="band">
+          <div class="grid-3">
+            <div>
+              <h3>Shared memory is not automatically safe</h3>
+              <p>It can be fast because threads read/write shared variables directly, but the danger is simultaneous updates. Locks, semaphores, and barriers coordinate access.</p>
+            </div>
+            <div>
+              <h3>Message passing is not only one-to-one</h3>
+              <p>It supports point-to-point communication and collective communication such as broadcast, reduce, and gather patterns.</p>
+            </div>
+            <div>
+              <h3>Data parallelism is not the same as task parallelism</h3>
+              <p>Same operation over many data chunks is data parallel. Different independent operations running together is task parallel.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="section-models">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Parallel Programming Models</h2>
+            <p class="page-sub">The model questions usually ask what is being shared, how communication happens, and what problem the model creates.</p>
+          </div>
+          <div class="pill">shared vs message / data vs task</div>
+        </div>
+
+        <h3 class="section-title">Shared Memory vs Message Passing</h3>
+        <div class="compare">
+          <table>
+            <thead><tr><th>Aspect</th><th>Shared-Memory Programming</th><th>Message-Passing Programming</th></tr></thead>
+            <tbody>
+              <tr><td>Memory</td><td>Threads or processes access a common memory space.</td><td>Processes have separate memory spaces.</td></tr>
+              <tr><td>Communication</td><td>Read/write shared variables or data structures.</td><td>Send and receive explicit messages.</td></tr>
+              <tr><td>Synchronization</td><td>Locks, semaphores, barriers prevent conflicting updates.</td><td>Processes explicitly wait for messages or coordinate by receipt.</td></tr>
+              <tr><td>Strength</td><td>Fast, intuitive data sharing on multi-core systems.</td><td>Scalable for clusters and distributed-memory systems.</td></tr>
+              <tr><td>Risk</td><td>Race conditions, data inconsistency, synchronization overhead.</td><td>Communication overhead, deadlocks, unexpected message order.</td></tr>
+              <tr><td>Examples</td><td>Threads in C/C++/Java/Python, OpenMP, Intel TBB.</td><td>MPI, Open MPI, Microsoft MPI.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-title">Data Parallelism vs Task Parallelism</h3>
+        <div class="compare">
+          <table>
+            <thead><tr><th>Aspect</th><th>Data Parallelism</th><th>Task Parallelism</th></tr></thead>
+            <tbody>
+              <tr><td>Core idea</td><td>Same operation on different partitions of data.</td><td>Different independent tasks execute concurrently.</td></tr>
+              <tr><td>Best clue</td><td>Large dataset, repeated operation, little communication.</td><td>Independent jobs, recursive calls, background operations, dynamic workload.</td></tr>
+              <tr><td>Common execution</td><td>Often SIMD, GPUs, vectorized array operations.</td><td>Task scheduling, work queues, parallel recursive algorithms.</td></tr>
+              <tr><td>Load balancing</td><td>Distribute data partitions evenly.</td><td>Dynamic load balancing keeps processors busy as tasks vary.</td></tr>
+              <tr><td>Examples</td><td>Image pixels, matrices, ML batches, signal chunks.</td><td>Web requests, search branches, loop iterations as independent tasks.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="section-algorithms">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Parallel Algorithm Design Techniques</h2>
+            <p class="page-sub">These are the technique keywords the quiz will try to disguise inside scenarios.</p>
+          </div>
+          <div class="pill">6 techniques</div>
+        </div>
+
+        <div class="grid-3" id="algorithm-cards"></div>
+      </section>
+
+      <section class="section" id="section-complexity">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Complexity Analysis</h2>
+            <p class="page-sub">Complexity tells how time or memory grows as input size grows. For exam purposes, recognize the code pattern before calculating.</p>
+          </div>
+          <div class="pill">O / Omega / Theta</div>
+        </div>
+
+        <div class="complexity-wrap">
+          <article class="card chart">
+            <h3>Growth Cheat Chart</h3>
+            <svg viewBox="0 0 600 330" aria-label="Big O growth chart">
+              <line class="axis" x1="55" y1="280" x2="560" y2="280"></line>
+              <line class="axis" x1="55" y1="280" x2="55" y2="28"></line>
+              <text class="small-label" x="250" y="318">Input size n</text>
+              <text class="small-label" x="8" y="160" transform="rotate(-90 8 160)">Operations</text>
+              <path class="curve" stroke="#152238" d="M55 262 C120 262 250 262 550 262"></path>
+              <text class="label" x="456" y="256">O(1)</text>
+              <path class="curve" stroke="#6f3cc3" d="M55 268 C105 232 165 217 245 211 C330 205 430 207 550 214"></path>
+              <text class="label" x="415" y="208">O(log n)</text>
+              <path class="curve" stroke="#1e9fc5" d="M55 274 L550 72"></path>
+              <text class="label" x="442" y="82">O(n)</text>
+              <path class="curve" stroke="#2fb8c2" d="M55 278 C115 255 230 205 550 38"></path>
+              <text class="label" x="380" y="43">O(n log n)</text>
+              <path class="curve" stroke="#d8a21b" d="M55 279 C125 262 193 205 245 30"></path>
+              <text class="label" x="250" y="46">O(n^2)</text>
+              <path class="curve" stroke="#d16e17" d="M55 280 C88 250 109 170 122 30"></path>
+              <text class="label" x="126" y="44">O(2^n)</text>
+              <path class="curve" stroke="#b42318" d="M55 280 C62 222 65 124 67 29"></path>
+              <text class="label" x="72" y="38">O(n!)</text>
+            </svg>
+          </article>
+          <article class="card">
+            <h3>Best to Worst Order</h3>
+            <div class="ladder">
+              <div class="ladder-row"><strong>O(1)</strong><span>Direct access, fixed number of operations.</span></div>
+              <div class="ladder-row"><strong>O(log n)</strong><span>Repeatedly halves the search space, like binary search.</span></div>
+              <div class="ladder-row"><strong>O(n)</strong><span>One pass through all input items.</span></div>
+              <div class="ladder-row"><strong>O(n log n)</strong><span>Efficient sorting and divide-and-combine behavior.</span></div>
+              <div class="ladder-row"><strong>O(n^2)</strong><span>Nested loops over pairs of input elements.</span></div>
+              <div class="ladder-row"><strong>O(n^3)</strong><span>Triple nested loops or cube-sized work.</span></div>
+              <div class="ladder-row"><strong>O(2^n)</strong><span>Explores many subsets or binary choices.</span></div>
+              <div class="ladder-row"><strong>O(n!)</strong><span>Permutations, often the worst common growth.</span></div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="section-title">Space Complexity</h3>
+        <div class="grid-3">
+          <article class="card"><h3>O(1) Space</h3><p>Memory stays constant even when input grows, such as storing a sum in one variable.</p></article>
+          <article class="card"><h3>O(n) Space</h3><p>Memory grows linearly, such as creating one array of size n.</p></article>
+          <article class="card"><h3>O(n^2) Space</h3><p>Memory grows quadratically, such as creating an n by n matrix.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="section-diagrams">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Process Diagrams</h2>
+            <p class="page-sub">Use these arrow flows for enumeration-style recall and sequence questions.</p>
+          </div>
+          <div class="pill">flow memory</div>
+        </div>
+        <div class="diagram-list" id="diagram-list"></div>
+      </section>
+
+      <section class="section" id="section-quiz">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Three Tricky Quiz Sets</h2>
+            <p class="page-sub">Each set has 50 multiple-choice questions. Answer positions are shuffled, and every answer explains why it is correct or why the tempting choices are wrong.</p>
+          </div>
+          <div class="pill" id="quiz-total">150 MCQ</div>
+        </div>
+
+        <div class="quiz-picker" id="quiz-picker"></div>
+
+        <div class="quiz-box" id="quiz-run">
+          <div class="progress"><span id="quiz-progress"></span></div>
+          <div class="quiz-meta"><span id="quiz-label"></span><span id="quiz-score"></span></div>
+          <div class="tag" id="quiz-tag"></div>
+          <div class="question" id="quiz-question"></div>
+          <div class="options" id="quiz-options"></div>
+          <div class="explain" id="quiz-explain"></div>
+          <div class="quiz-actions">
+            <button class="btn" onclick="restartSet()">Restart Set</button>
+            <button class="btn primary" id="next-btn" onclick="nextQuestion()" disabled>Next</button>
+          </div>
+        </div>
+
+        <div class="quiz-box result" id="quiz-result">
+          <div class="result-score" id="result-score"></div>
+          <p id="result-message"></p>
+          <div class="miss-list" id="miss-list"></div>
+          <div class="quiz-actions">
+            <button class="btn" onclick="restartSet()">Try Same Set Again</button>
+            <button class="btn primary" onclick="startSet(activeSet)">Shuffle Same Set</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const algorithms = [
+  ["Divide and Conquer", "Divide -> Conquer -> Combine. Break the original problem into subproblems, solve recursively, then combine solutions.", "Binary search, quick sort, merge sort, integer multiplication, matrix inversion, matrix multiplication."],
+  ["Greedy Method", "Choose the best-looking option at the current moment and do not reconsider the same choice later.", "Useful for optimization when local choices lead to acceptable or optimal solutions."],
+  ["Dynamic Programming", "Split into smaller subproblems, solve them, store/reuse results, then combine into the final solution.", "Fibonacci is a common example because repeated subproblems can be reused."],
+  ["Backtracking", "Start with a possible solution, move forward, and return one level back when the path fails.", "Eight queens, Sudoku, and maze traversal."],
+  ["Branch and Bound", "Search the solution space for the optimal solution while using bounds to prune paths that cannot beat the current best.", "Maintains the lowest-cost path to a target and can improve a found solution."],
+  ["Linear Programming", "Optimize a linear objective function under linear constraints.", "Used for maximum profit, shortest path, or lowest cost style problems."]
+];
+
+const diagrams = [
+  ["Shared-Memory Communication", "How threads communicate and why synchronization matters.", "Shared Data Structure", ["Thread A reads shared variable", "Thread B writes shared variable", "Synchronization protects access", "Consistent result"]],
+  ["Message-Passing Communication", "How separate processes coordinate without shared memory.", "Explicit Messages", ["Process 1 sends message", "Communication link carries data", "Process 2 receives message", "Process 2 processes data"]],
+  ["Data Parallel Flow", "Same operation over different partitions.", "SIMD pattern", ["Split dataset", "Assign partitions", "Run same operation", "Combine output if needed"]],
+  ["Task Parallel Flow", "Different independent tasks run together.", "Independent work", ["Identify tasks", "Schedule tasks dynamically", "Synchronize dependencies", "Collect results"]],
+  ["Divide and Conquer", "The classic recursive design flow.", "algorithm", ["Divide", "Conquer", "Combine"]],
+  ["Backtracking", "Try, fail, and retreat to a previous decision point.", "algorithm", ["Try candidate", "Check constraints", "Move forward if valid", "Backtrack if invalid"]],
+  ["Branch and Bound", "Optimization by exploring and pruning.", "algorithm", ["Branch possible solutions", "Compute bound", "Prune weak paths", "Keep best solution"]],
+  ["Complexity Recognition", "Fast pattern matching for quiz questions.", "Big O", ["Direct access O(1)", "Halving O(log n)", "One pass O(n)", "Sorting O(n log n)", "Nested pairs O(n^2)"]]
+];
+
+function q(prompt, answer, wrong, explanation, tag) {
+  return { prompt, answer, wrong, explanation, tag };
+}
+
+const sets = {
+  A: [
+    q("A program creates several threads inside one process, and each thread reads and writes the same array. Which model is being used?", "Shared-memory programming", ["Message-passing programming", "Linear programming", "Branch and bound"], "Shared-memory programming uses a common memory space that all threads can access.", "Shared Memory"),
+    q("Which statement best describes shared memory?", "All threads can access the same memory addresses", ["Every process must use separate private memory", "Data is exchanged only through network packets", "Only one processor can read memory at a time"], "The key clue is common memory addresses accessible by multiple threads or processes.", "Shared Memory"),
+    q("In shared-memory programming, how do threads usually communicate?", "By reading and writing shared variables", ["By sending emails between processes", "By compiling separate programs", "By using only linear constraints"], "Shared variables are the communication channel in a shared-memory model.", "Shared Memory"),
+    q("Two threads update the same counter at the same time and the final value is wrong. What is the most likely issue?", "Race condition", ["Point-to-point communication", "Linearithmic runtime", "Greedy selection"], "Race conditions happen when concurrent access to shared data is not properly synchronized.", "Synchronization"),
+    q("Which mechanism is used to coordinate access to shared variables?", "Locks, semaphores, and barriers", ["Only binary search", "Only message broadcasting", "Only matrix multiplication"], "Locks, semaphores, and barriers prevent conflicting updates in shared memory.", "Synchronization"),
+    q("What is the key difference between multithreading and multiprocessing in the shared-memory discussion?", "Multithreading creates multiple threads within one process, while multiprocessing uses independent processes", ["Multithreading always uses networks, while multiprocessing never uses memory", "Multiprocessing is another name for binary search", "Multithreading cannot run in parallel"], "The distinction is thread units inside a process versus independent processes.", "Shared Memory"),
+    q("Why is shared-memory communication often fast?", "Threads can directly access shared data structures", ["Every message must cross a wide-area network", "It always avoids all synchronization", "It uses factorial-time scheduling"], "Direct memory access is usually faster than communication between distributed nodes.", "Shared Memory"),
+    q("Which is a real challenge of shared-memory programming?", "Synchronization overhead", ["No possibility of data sharing", "No need for debugging", "Automatic perfect scalability"], "Correct synchronization is necessary, but too much synchronization can reduce performance.", "Shared Memory"),
+    q("As the number of shared-memory threads increases, performance may stop improving because of what?", "Contention for shared resources", ["Lack of any common address space", "Guaranteed message ordering", "Fewer variables in memory"], "More threads can fight over shared data, locks, cache lines, or memory bandwidth.", "Scalability"),
+    q("A developer says shared memory is easy because threads can share variables. What important warning should you add?", "Shared variables must be synchronized to avoid inconsistent data", ["Shared variables remove all debugging problems", "Shared memory cannot create race conditions", "Threads are never allowed to write shared data"], "The convenience of shared variables is exactly why synchronization is important.", "Synchronization"),
+    q("Which programming paradigm uses independent processes that exchange explicit messages?", "Message-passing programming", ["Shared-memory programming", "Dynamic programming", "Constant-space programming"], "Message passing uses send/receive communication instead of a common memory space.", "Message Passing"),
+    q("In message-passing programming, what is usually true about memory?", "Processes run in separate memory spaces", ["All processes share one global address space", "Only GPU memory can be used", "Memory is replaced by linear equations"], "The model communicates by explicit messages because memory is not shared.", "Message Passing"),
+    q("Which pair best represents the basic operations of message passing?", "Send and receive", ["Divide and combine", "Lock and unlock only", "Push and pop only"], "Message-passing programs coordinate by sending and receiving messages.", "Message Passing"),
+    q("What does asynchronous communication mean in message passing?", "A process can continue execution while waiting for a message", ["All processes must stop until every message arrives", "Messages are impossible to receive out of order", "Only one process may exist"], "Asynchronous communication lets execution continue instead of always blocking immediately.", "Message Passing"),
+    q("What makes synchronization explicit in message passing?", "Processes intentionally wait for or react to message receipt", ["The operating system hides all communication decisions", "Shared variables are automatically protected", "The compiler removes all messages"], "The program explicitly coordinates around messages.", "Message Passing"),
+    q("A process sends a message directly to one specific target process. What communication pattern is this?", "Point-to-point communication", ["Collective communication", "Dynamic programming", "Quadratic space"], "Point-to-point means one sender targets one receiver.", "Message Passing"),
+    q("Broadcasting a value from one process to all processes is what kind of message-passing operation?", "Collective communication", ["Constant-time access", "Backtracking", "Shared variable assignment"], "Collective communication involves a group of processes exchanging data by a pattern like broadcast, reduce, or gather.", "Message Passing"),
+    q("Which standard is widely used for high-performance message passing?", "MPI", ["HTML", "CSS", "SQL injection"], "MPI stands for Message Passing Interface and is widely used in HPC and distributed memory systems.", "Message Passing"),
+    q("Why does message passing scale well for clusters?", "It does not depend on a single shared memory space", ["It never communicates", "It removes all overhead", "It requires one processor only"], "Separate processes can run across many machines and communicate through messages.", "Scalability"),
+    q("Which is a common debugging issue in message-passing programs?", "Message deadlock or unexpected message order", ["No communication pattern exists", "All variables are shared by default", "There are no synchronization concerns"], "Message-passing bugs often involve blocking messages, unexpected order, or deadlocks.", "Debugging"),
+    q("Which statement best defines data parallelism?", "The same operation is applied to different partitions of a dataset", ["Different unrelated tasks are always executed one after another", "All processes use one lock", "One message is broadcast to all users"], "Data parallelism is about splitting data and repeating the same computation.", "Data Parallelism"),
+    q("Data parallelism is often associated with which execution style?", "SIMD", ["Backtracking", "Linear programming", "Non-repudiation"], "SIMD means Single Instruction, Multiple Data, matching the same operation over many data elements.", "Data Parallelism"),
+    q("Why is load balancing important in data parallelism?", "It keeps processing units from receiving uneven amounts of work", ["It prevents all communication from existing", "It forces all data into one partition", "It converts O(n) into O(1)"], "Uneven partitions cause some processors to finish early while others continue working.", "Load Balancing"),
+    q("Which statement is usually true for ideal data parallelism?", "Communication between processing units is minimal or unnecessary", ["Every task must exchange messages every step", "Each unit performs a different algorithm", "All work must run on one core"], "Independent partitions allow parallel work with little coordination.", "Data Parallelism"),
+    q("Applying the same brightness adjustment to every pixel of a large image is an example of what?", "Data parallelism", ["Task parallelism", "Branch and bound", "Linear programming"], "The same operation is applied to many independent pixel values.", "Data Parallelism"),
+    q("Which statement best defines task parallelism?", "Different independent tasks are executed concurrently", ["The same instruction must run on all data elements", "All processors share one variable only", "Every task must wait for a network message"], "Task parallelism focuses on separate tasks, not just separate data chunks.", "Task Parallelism"),
+    q("Which situation most clearly uses task parallelism?", "A program searches files, downloads data, and compresses output at the same time", ["A GPU applies one blur operation to every pixel", "A loop prints each element sequentially", "A binary search halves a sorted array"], "The tasks are distinct operations executing concurrently.", "Task Parallelism"),
+    q("Why does task parallelism often need dynamic load balancing?", "Tasks may have different execution times or complexity", ["All tasks are guaranteed identical", "Data partitions are always the same size", "Messages cannot be sent"], "Dynamic scheduling keeps units busy when tasks vary.", "Task Parallelism"),
+    q("When one task depends on another task's result, task parallelism may require what?", "Synchronization", ["Factorial growth", "No coordination", "Only greedy selection"], "Dependencies require coordination so tasks use correct results.", "Task Parallelism"),
+    q("Parallel recursive algorithms often fit task parallelism because what can become independent work?", "Recursive calls", ["Only one global variable", "The final print statement", "All memory addresses"], "Each recursive branch can sometimes be treated as an independent task.", "Task Parallelism"),
+    q("Parallel loop iterations are task-parallel only when what is true?", "Iterations can execute independently", ["Every iteration writes the same shared variable without locks", "The loop must be O(n!)", "Only one iteration exists"], "Independent iterations can be treated as separate tasks.", "Task Parallelism"),
+    q("Which clue separates data parallelism from task parallelism?", "Same operation on data chunks versus different operations as tasks", ["Both require no processors", "Data parallelism cannot use datasets", "Task parallelism always means one task"], "This is the central distinction the exam often tests.", "Parallelism Types"),
+    q("OpenMP is most commonly associated with what environment?", "Shared-memory multi-core programming", ["Only wide-area message passing", "Only database normalization", "Only cryptography"], "OpenMP is commonly used to express parallelism in shared-memory systems.", "Shared Memory"),
+    q("Divide and conquer has which core sequence?", "Divide -> Conquer -> Combine", ["Send -> Receive -> Broadcast", "Lock -> Sleep -> Ignore", "Guess -> Encrypt -> Delete"], "The method divides the problem, solves subproblems recursively, and combines results.", "Algorithms"),
+    q("Which algorithm is a classic divide-and-conquer example?", "Merge sort", ["Sudoku backtracking as the only answer", "A password policy", "Linear objective optimization"], "Merge sort divides, recursively sorts, and merges the subresults.", "Algorithms"),
+    q("Which technique chooses the best-looking option at the current step?", "Greedy method", ["Backtracking", "Message passing", "Quadratic space"], "Greedy algorithms make local choices and typically do not reconsider them.", "Algorithms"),
+    q("Why is the greedy method considered risky on some problems?", "A local best choice may not produce the global best result", ["It always checks all permutations", "It is impossible to implement", "It requires shared memory"], "Greedy choices are simple, but local optimality is not always enough.", "Algorithms"),
+    q("Which technique solves subproblems and reuses their stored answers?", "Dynamic programming", ["Message passing", "Constant space only", "Point-to-point communication"], "Dynamic programming avoids repeated work by reusing subproblem solutions.", "Algorithms"),
+    q("Why is Fibonacci often used to explain dynamic programming?", "It has repeated overlapping subproblems", ["It requires no memory at all", "It is only a message-passing protocol", "It always uses linear constraints"], "Naive Fibonacci recomputes many values; DP stores and reuses them.", "Algorithms"),
+    q("A Sudoku solver tries a number, fails later, and returns to choose a different number. Which technique is this?", "Backtracking", ["Data parallelism", "Linear programming", "Constant time"], "Backtracking tries a candidate and retreats when the path becomes invalid.", "Algorithms"),
+    q("Which problem is commonly linked to backtracking?", "Eight queen problem", ["Direct array access", "Simple variable assignment", "Point-to-point send only"], "Eight queens, Sudoku, and maze traversal are classic backtracking examples.", "Algorithms"),
+    q("Which technique keeps a current best solution and prunes paths that cannot beat it?", "Branch and bound", ["Greedy method only", "Shared variable communication", "Big-Omega notation"], "Branch and bound uses bounds to remove weak parts of the solution space.", "Algorithms"),
+    q("What is a key purpose of branch and bound search?", "Maintain or improve the lowest-cost path to a target", ["Avoid optimization entirely", "Force every process to share memory", "Make all loops nested"], "The method searches for an optimal solution while pruning.", "Algorithms"),
+    q("Linear programming is used when the objective and constraints are what?", "Linear functions", ["Random message orders", "Only recursive calls", "Only shared variables"], "Linear programming optimizes a linear objective subject to linear constraints.", "Algorithms"),
+    q("Which is a typical linear programming goal?", "Maximize profit or minimize cost", ["Create a race condition", "Broadcast every pixel", "Ignore all constraints"], "The source lists maximum profit, shortest path, and lowest cost style outcomes.", "Algorithms"),
+    q("What does time complexity measure?", "How runtime grows as input size grows", ["Only the color of a chart", "Only the number of processors", "Only the size of source code comments"], "Time complexity is runtime as a function of input size.", "Complexity"),
+    q("Directly printing the first array element is usually what time complexity?", "O(1)", ["O(n)", "O(n^2)", "O(n!)"], "The work does not depend on how many elements the array contains.", "Complexity"),
+    q("Binary search on a sorted array is usually what time complexity?", "O(log n)", ["O(n^2)", "O(n!)", "O(1) for all cases"], "Binary search repeatedly halves the search range.", "Complexity"),
+    q("Two nested loops that print every ordered pair from an array usually have what time complexity?", "O(n^2)", ["O(log n)", "O(1)", "O(n log n) always"], "A loop inside another loop over n elements creates n times n work.", "Complexity"),
+    q("Which growth order is generally best among these for large input?", "O(log n)", ["O(n^2)", "O(2^n)", "O(n!)"], "Logarithmic growth increases very slowly compared with polynomial, exponential, and factorial growth.", "Complexity")
+  ],
+  B: [
+    q("A hospital AI system splits millions of records into equal chunks and runs the same risk-scoring formula on each chunk. Which model is the best fit?", "Data parallelism", ["Task parallelism", "Backtracking", "Linear programming"], "The same computation is applied to independent data partitions.", "Scenario"),
+    q("A video editor applies the same filter to every frame block on a GPU. What is the best classification?", "Data parallelism using SIMD-style work", ["Message passing with no data partitioning", "Greedy local selection", "Branch and bound search"], "The same operation is repeated over many independent data elements.", "Scenario"),
+    q("A web server handles login, payment, and notification jobs at the same time, and each job uses different logic. What is the best fit?", "Task parallelism", ["Pure data parallelism", "O(1) direct access", "Linear programming"], "Different independent operations executing concurrently point to task parallelism.", "Scenario"),
+    q("A cluster has 200 nodes, each with its own memory, and nodes exchange work updates through MPI. Which model is this?", "Message-passing programming", ["Shared-memory programming", "Constant-space programming", "Greedy method"], "Separate memory spaces plus MPI are message-passing clues.", "Scenario"),
+    q("Four threads in one process update a shared transaction balance. What must be added to avoid inconsistent balances?", "Synchronization such as a lock", ["More unsynchronized writes", "A factorial algorithm", "A public broadcast only"], "Shared updates need controlled access to avoid race conditions.", "Scenario"),
+    q("An image-processing job has 1,000 chunks, but some chunks are much harder than others. What problem should the developer watch?", "Load imbalance", ["No possible parallelism", "Big-Omega notation", "Only greedy recursion"], "Uneven work makes some processors idle while others keep running.", "Scenario"),
+    q("A process waits forever for a message that another process never sends. What kind of issue is most likely?", "Message deadlock", ["Cache-friendly shared memory", "Constant time success", "Linear objective optimization"], "Message-passing programs can deadlock when waiting conditions are not satisfied.", "Scenario"),
+    q("A programmer wants to send one configuration value from a root process to all worker processes. Which operation type fits?", "Collective communication", ["Point-to-point only", "Backtracking", "Quadratic space"], "Broadcasting to a group is collective communication.", "Scenario"),
+    q("A worker sends a result only to process 7. Which message-passing communication type is this?", "Point-to-point communication", ["Collective communication", "Shared variable access", "Branch and bound"], "A specific sender-to-target pattern is point-to-point.", "Scenario"),
+    q("A shared-memory app becomes slower after adding more threads because they all compete for one lock. What is the best explanation?", "Synchronization contention reduces scalability", ["Message passing removed all overhead", "Binary search became O(n!)", "The program stopped using memory"], "Too much lock contention can erase parallel speedup.", "Scenario"),
+    q("A program divides a large search tree into branches, but some branches depend on earlier choices and invalid paths must be abandoned. Which algorithm style fits?", "Backtracking", ["Data parallelism only", "O(1) direct access", "Message broadcast"], "Trying a path and retreating when it fails is backtracking.", "Scenario"),
+    q("A delivery company wants the cheapest route and prunes any path already more expensive than the best current route. Which technique is being used?", "Branch and bound", ["Shared memory only", "Greedy with no pruning", "Constant-space array creation"], "The bound lets the algorithm eliminate paths that cannot beat the current best.", "Scenario"),
+    q("A scheduling problem has a linear cost equation and linear resource constraints. What technique is most appropriate?", "Linear programming", ["Backtracking only", "Message passing only", "Dynamic work stealing"], "Linear programming optimizes a linear objective under linear constraints.", "Scenario"),
+    q("A recursive Fibonacci implementation keeps recomputing the same values. Which technique is designed to fix that?", "Dynamic programming", ["Greedy method", "Message deadlock", "O(n!) sorting"], "Dynamic programming stores and reuses overlapping subproblem results.", "Scenario"),
+    q("A sorting method splits an array, sorts the halves, then merges the halves. Which design technique is this?", "Divide and conquer", ["Linear programming", "Point-to-point messaging", "Race condition"], "Split, recursively solve, and combine is divide and conquer.", "Scenario"),
+    q("A navigation app always chooses the currently closest next stop without reconsidering previous choices. Which method is this closest to?", "Greedy method", ["Dynamic programming", "Backtracking", "Message passing"], "Greedy chooses the best immediate option and typically does not reconsider.", "Scenario"),
+    q("A classmate says greedy always gives the globally optimal answer. What is the best correction?", "Greedy can fail when the local best choice is not globally best", ["Greedy always checks every possible solution", "Greedy is only for shared memory", "Greedy never makes choices"], "Greedy is efficient and simple, but it needs problem conditions that make local choices safe.", "Scenario"),
+    q("A security scan checks every pair of modules for compatibility using two nested loops. What time complexity should you expect?", "O(n^2)", ["O(1)", "O(log n)", "O(n!)"], "Checking all pairs creates quadratic growth.", "Complexity Scenario"),
+    q("A monitoring tool reads only the first log entry no matter how many logs exist. What time complexity is this action?", "O(1)", ["O(n)", "O(n log n)", "O(2^n)"], "The number of operations is fixed and does not grow with input size.", "Complexity Scenario"),
+    q("A sorted database repeatedly halves the remaining search range while looking for an ID. What time complexity is this?", "O(log n)", ["O(n^2)", "O(n!)", "O(n^3)"], "Halving the search space is the signature of logarithmic time.", "Complexity Scenario"),
+    q("A program prints every item in a list once. What time complexity is most likely?", "O(n)", ["O(1)", "O(n^2)", "O(2^n)"], "One pass through n items gives linear time.", "Complexity Scenario"),
+    q("A merge-sort style algorithm divides data and combines sorted results. What typical complexity appears in many efficient sorting algorithms?", "O(n log n)", ["O(1)", "O(log n)", "O(n!)"], "Efficient comparison sorting is commonly O(n log n).", "Complexity Scenario"),
+    q("A program creates an array of size n before processing. What space complexity is introduced by that array?", "O(n)", ["O(1)", "O(log n)", "O(n!)"], "Memory grows in direct proportion to n.", "Space Complexity"),
+    q("A program creates an n by n table for dynamic programming. What space complexity is likely?", "O(n^2)", ["O(1)", "O(log n)", "O(n) only"], "An n by n matrix contains n squared cells.", "Space Complexity"),
+    q("A function only stores three integer variables regardless of input size. What space complexity is likely?", "O(1)", ["O(n)", "O(n^2)", "O(2^n)"], "A fixed number of variables is constant space.", "Space Complexity"),
+    q("Which notation describes an upper bound or worst-case-style ceiling?", "Big-O", ["Big-Omega", "Big-Theta only", "SIMD"], "Big-O gives an upper bound on growth.", "Asymptotic Notation"),
+    q("Which notation describes a lower bound or minimum growth guarantee?", "Big-Omega", ["Big-O", "Big-Theta only", "MPI"], "Big-Omega gives a lower bound.", "Asymptotic Notation"),
+    q("Which notation describes a tight bound with both upper and lower limits?", "Big-Theta", ["Big-O only", "Big-Omega only", "OpenMP"], "Big-Theta is used when the growth is bounded above and below by the same class.", "Asymptotic Notation"),
+    q("A team uses OpenMP pragmas to parallelize loops on a multi-core machine with shared RAM. Which model is most likely?", "Shared-memory programming", ["Message-passing programming", "Blockchain consensus", "Linear programming"], "OpenMP is commonly used for shared-memory multi-core parallelism.", "Scenario"),
+    q("A team uses MPI to coordinate jobs across machines with separate memory. Which model is most likely?", "Message-passing programming", ["Shared-memory programming only", "Backtracking only", "O(1) space only"], "MPI is the standard clue for message passing.", "Scenario"),
+    q("A developer says asynchronous message passing means no synchronization is ever needed. What is the best response?", "Processes still need explicit coordination around message receipt", ["Asynchronous means all processes share memory", "Asynchronous means no messages are sent", "Asynchronous converts all code to O(1)"], "Asynchronous communication can reduce waiting, but coordination is still explicit.", "Message Passing"),
+    q("A shared array is updated by many threads, but each thread writes to a separate index and no thread reads incomplete results. What is the likely benefit?", "Reduced synchronization need compared with shared writes to one location", ["Guaranteed factorial complexity", "Mandatory message deadlock", "No memory access"], "Independent partitions reduce conflicts, though final coordination may still be needed.", "Shared Memory"),
+    q("A GPU applies one instruction to thousands of pixels at the same time. Which taxonomy idea matches this?", "SIMD", ["MIMD only", "SISD only", "Branch and bound"], "Single Instruction, Multiple Data fits the GPU pixel example.", "Taxonomy"),
+    q("A normal single-core program executes one instruction stream over one data stream. Which Flynn category is closest?", "SISD", ["SIMD", "MISD", "MIMD"], "SISD means Single Instruction, Single Data.", "Taxonomy"),
+    q("Different processors run different tasks on different data at the same time. Which Flynn category is closest?", "MIMD", ["SISD", "SIMD", "Constant space"], "MIMD means Multiple Instruction, Multiple Data.", "Taxonomy"),
+    q("Different processors run different analyses on the same sensor stream. Which Flynn category is closest?", "MISD", ["SISD", "SIMD", "O(n log n)"], "MISD means Multiple Instruction, Single Data, a rare but testable category.", "Taxonomy"),
+    q("A task-parallel program has many small tasks, and scheduling overhead becomes large compared with useful computation. What issue is this?", "Too fine-grained task decomposition", ["Perfect load balancing", "Constant-time execution", "No synchronization"], "Very fine-grained tasks can spend too much time on overhead.", "Granularity"),
+    q("A distributed program sends huge messages every millisecond and spends more time communicating than computing. What factor is hurting performance?", "Communication overhead", ["Greedy optimality", "O(1) direct access", "Backtracking success"], "Excessive data transfer can dominate runtime.", "Performance"),
+    q("A program gets faster when processors are added, but not proportionally. Which explanation is most realistic?", "Coordination, communication, and synchronization overhead reduce ideal speedup", ["Parallelism always gives perfect speedup", "More processors remove all memory limits", "The program becomes serial by definition"], "Parallel systems often have overhead and non-parallel portions.", "Performance"),
+    q("Which metric describes how effectively processors are used in a parallel system?", "Efficiency", ["Voltage", "Screen resolution", "Database color"], "Efficiency compares useful speedup with processor resources used.", "Performance"),
+    q("A program divides a 4K video into independent frames processed by many computers. What phrase best fits?", "Coarse-grained parallel workload", ["One shared lock workload", "O(1) direct access only", "No parallelism"], "Independent large tasks are coarse-grained and suited to distributed processing.", "Granularity"),
+    q("A data-parallel workload needs almost no communication. What is the performance advantage?", "Less communication overhead", ["More message deadlocks", "More lock contention", "Factorial growth"], "Minimal communication helps preserve speedup.", "Data Parallelism"),
+    q("A task-parallel system has tasks whose durations are unknown until runtime. Which scheduling idea helps most?", "Dynamic load balancing", ["Fixed one-time partitioning only", "No scheduling", "Only linear programming"], "Dynamic balancing adapts as tasks vary.", "Task Parallelism"),
+    q("Which option is the clearest example of collective communication?", "Reducing partial sums from all workers into one total", ["Thread A writes x = 5", "A single direct array lookup", "A Sudoku solver backtracks"], "Reduce gathers and combines data from many processes.", "Message Passing"),
+    q("A programmer moves a program from one multi-core server to a cluster of independent machines. Which shift is most likely needed?", "From shared-memory assumptions to message-passing communication", ["From O(n) to O(1) automatically", "From data structures to no data", "From messages to one global variable"], "Clusters usually do not share one address space across machines.", "Scenario"),
+    q("Which model is best if all worker units must frequently update one shared object with low-latency access?", "Shared-memory programming with careful synchronization", ["Message passing with no communication", "Linear programming only", "Backtracking only"], "Low-latency shared access fits shared memory, but synchronization remains necessary.", "Scenario"),
+    q("Which model is best if workers are on different networked machines and memory is not shared?", "Message-passing programming", ["Pure shared memory", "O(1) constant space only", "Single-threaded SISD only"], "Separate networked nodes usually coordinate by messages.", "Scenario"),
+    q("What is the most likely bug if two tasks keep responding to each other but never make progress?", "Livelock", ["Linear time", "Direct access", "Perfect scalability"], "Livelock means activity continues but no useful progress is made.", "Concurrency Trap"),
+    q("What is the most likely bug if two threads each hold one lock and wait forever for the other lock?", "Deadlock", ["SIMD", "O(n log n)", "Greedy choice"], "Deadlock occurs when each side waits for resources held by the other.", "Concurrency Trap"),
+    q("A cloud analytics job partitions data by user ID and runs the same aggregation on every partition. Which concept is strongest?", "Data parallelism", ["Backtracking", "Linear programming", "SISD"], "Partitioned data with identical aggregation is data parallel.", "Scenario")
+  ],
+  C: [
+    q("Which answer is most accurate: shared-memory programming simplifies communication because...", "Threads can directly read and write shared data structures", ["It removes the need for synchronization", "It works only across remote clusters", "It forbids shared variables"], "Shared memory simplifies data exchange, but it does not remove synchronization needs.", "Tricky"),
+    q("Which statement is false about message-passing programming?", "Processes must share the same address space", ["Processes exchange messages", "Synchronization is explicit", "MPI is a common standard"], "Message passing is defined by separate memory spaces, not a shared address space.", "Tricky"),
+    q("A question says 'same operation, many data items.' Which answer should you suspect first?", "Data parallelism", ["Task parallelism", "Branch and bound", "Linear programming"], "That phrase is the exam shortcut for data parallelism.", "Tricky"),
+    q("A question says 'many independent operations, different work.' Which answer should you suspect first?", "Task parallelism", ["Data parallelism", "SIMD only", "O(log n)"], "Distinct independent work points to task parallelism.", "Tricky"),
+    q("Which item is not a shared-memory synchronization mechanism from the lesson?", "Broadcast", ["Lock", "Semaphore", "Barrier"], "Broadcast is a collective message-passing operation; locks, semaphores, and barriers coordinate shared memory.", "Tricky"),
+    q("Which item is not a message-passing library or standard listed in the lesson?", "OpenMP", ["MPI", "Open MPI", "Microsoft MPI"], "OpenMP is usually associated with shared-memory parallel programming, not message passing.", "Tricky"),
+    q("Which choice best describes why shared-memory debugging can be difficult?", "Race conditions may be hard to reproduce", ["There are no shared variables", "Messages always arrive in perfect order", "No concurrency is possible"], "Timing-dependent race conditions can appear inconsistently.", "Debugging"),
+    q("Which choice best describes why message-passing debugging can be difficult?", "Message order and waiting behavior can create subtle failures", ["All data is automatically consistent", "Only one process is allowed", "It never uses communication"], "Deadlocks and unexpected message ordering are common message-passing debugging traps.", "Debugging"),
+    q("A problem can be split into subproblems, but the same subproblem appears many times. Which technique usually beats plain divide and conquer?", "Dynamic programming", ["Greedy method", "Point-to-point messaging", "Constant time"], "Dynamic programming stores repeated subproblem results.", "Algorithms"),
+    q("Which phrase is the best clue for backtracking?", "Try a candidate, retreat when constraints fail", ["Choose local best and never reconsider", "Apply same operation to pixels", "Send a message to process 3"], "Backtracking moves forward and returns when a path cannot lead to a valid solution.", "Algorithms"),
+    q("Which phrase is the best clue for branch and bound?", "Prune solution paths using a bound and current best answer", ["Split only into equal data partitions", "Read the first array item", "Broadcast to all workers"], "Bounds eliminate parts of the search space that cannot improve the solution.", "Algorithms"),
+    q("Which phrase is the best clue for linear programming?", "Linear objective and linear constraints", ["Many shared variables", "Unexpected message order", "Nested loops only"], "Linear programming is defined by linear objective and constraint functions.", "Algorithms"),
+    q("A classmate says divide and conquer and dynamic programming are identical because both use subproblems. What is the best distinction?", "Dynamic programming reuses overlapping subproblem solutions", ["Divide and conquer never uses recursion", "Dynamic programming is only for networks", "Divide and conquer always uses locks"], "DP is distinguished by storing/reusing repeated subproblems.", "Algorithms"),
+    q("Which algorithm technique is most likely for binary search?", "Divide and conquer", ["Backtracking", "Linear programming", "Message passing"], "Binary search repeatedly divides the search interval.", "Algorithms"),
+    q("Which algorithm technique is most likely for Sudoku?", "Backtracking", ["Greedy method only", "Data parallelism only", "O(1) direct access"], "Sudoku solvers often try candidates and backtrack when constraints fail.", "Algorithms"),
+    q("Which algorithm technique is most likely when choosing the best current component and never reconsidering it?", "Greedy method", ["Dynamic programming", "Branch and bound", "Shared memory"], "The defining clue is choosing the current best-looking option.", "Algorithms"),
+    q("Which algorithm technique is most likely for optimizing maximum profit with linear restrictions?", "Linear programming", ["Message passing", "Backtracking only", "SIMD"], "Maximum profit under linear constraints is a linear programming scenario.", "Algorithms"),
+    q("Which technique searches the entire solution space more intelligently by eliminating impossible or weak areas?", "Branch and bound", ["Constant time", "Point-to-point communication", "Direct array lookup"], "Branch and bound explores possible solutions while pruning using bounds.", "Algorithms"),
+    q("Which complexity class grows slowest among the options?", "O(1)", ["O(log n)", "O(n)", "O(n log n)"], "Constant time does not grow with input size.", "Complexity"),
+    q("Which complexity class grows fastest among the options?", "O(n!)", ["O(n^2)", "O(n log n)", "O(log n)"], "Factorial time grows extremely fast and is worse than the listed polynomial/logarithmic classes.", "Complexity"),
+    q("Which pair is in correct increasing growth order?", "O(1), O(log n), O(n), O(n log n)", ["O(n^2), O(n), O(log n), O(1)", "O(n!), O(2^n), O(n), O(1)", "O(log n), O(1), O(n^2), O(n)"], "The usual order is constant, logarithmic, linear, log-linear.", "Complexity"),
+    q("A loop inside a loop inside a loop over n items is most likely what?", "O(n^3)", ["O(log n)", "O(1)", "O(n log n)"], "Three nested n-sized loops imply cubic time.", "Complexity"),
+    q("Trying every subset of n items is commonly associated with what growth?", "O(2^n)", ["O(1)", "O(log n)", "O(n)"], "Each item often creates an include/exclude choice, producing exponential growth.", "Complexity"),
+    q("Trying every ordering of n items is commonly associated with what growth?", "O(n!)", ["O(n)", "O(log n)", "O(n log n)"], "Every permutation of n items produces factorial growth.", "Complexity"),
+    q("Which notation is the tightest statement when an algorithm is both O(n log n) and Omega(n log n)?", "Theta(n log n)", ["O(1)", "Omega(1) only", "SIMD"], "Matching upper and lower bounds give a Theta bound.", "Asymptotic Notation"),
+    q("If an algorithm has worst-case O(n^2), what does that most directly tell you?", "Its runtime is bounded above by a quadratic function for large input", ["It always runs exactly n^2 steps", "It has no lower bound", "It must use message passing"], "Big-O is an upper bound, not necessarily an exact count.", "Asymptotic Notation"),
+    q("Which is the best example of O(n) time?", "Scanning every item once", ["Directly reading array[0]", "Binary searching sorted data", "Trying every permutation"], "A single pass through all items is linear.", "Complexity"),
+    q("Which is the best example of O(log n) time?", "Binary search", ["Printing all pairs", "Creating an n by n matrix", "Trying all subsets"], "Binary search repeatedly halves the possible range.", "Complexity"),
+    q("Which is the best example of O(n log n) time?", "Efficient comparison sorting such as merge sort", ["Direct access", "Two nested loops over all pairs", "Trying every permutation"], "Merge sort and many efficient sorts are O(n log n).", "Complexity"),
+    q("Which is the best example of O(n^2) space?", "Creating a square matrix of size n by n", ["Using one sum variable", "Reading only the first element", "Sending one direct message"], "An n by n matrix stores n squared cells.", "Space Complexity"),
+    q("What is the main difference between time and space complexity?", "Time measures runtime growth; space measures memory growth", ["Time measures colors; space measures processors", "Both only mean Big-Omega", "Space complexity ignores input size"], "Time and space analyze different resource growth.", "Complexity"),
+    q("A program is fast on small input but explodes as n grows because it checks permutations. What is the likely problem?", "Factorial growth", ["Constant time", "No synchronization", "SIMD efficiency"], "Permutation-based search often has O(n!) behavior.", "Complexity"),
+    q("A distributed cluster processes work successfully even when one node fails and others continue. Which distributed-systems property is this?", "Fault tolerance", ["Race condition", "Linear programming", "Constant space"], "Fault tolerance means the system continues despite component failures.", "Distributed Concepts"),
+    q("A tightly connected group of computers works as a single system for HPC. What is this called?", "Cluster computing", ["Greedy method", "Direct array access", "Single-core SISD"], "Cluster computing uses interconnected computers as one system, often for HPC.", "Distributed Concepts"),
+    q("A large resource-sharing system spans multiple organizations and locations. What is this called?", "Grid computing", ["Shared local variable", "Constant-time lookup", "Backtracking only"], "Grid computing extends resource sharing across wide areas and organizations.", "Distributed Concepts"),
+    q("Which architecture has every node act as both client and server?", "Peer-to-peer architecture", ["Client-server only", "SISD", "Linear programming"], "P2P nodes can serve and request resources without a central server.", "Distributed Concepts"),
+    q("Which architecture relies on centralized services responding to client requests?", "Client-server architecture", ["Peer-to-peer only", "Backtracking", "SIMD"], "Client-server has clients requesting services from a server.", "Distributed Concepts"),
+    q("MapReduce's Map phase primarily does what?", "Processes split data chunks in parallel", ["Combines all final results only", "Locks one shared variable", "Chooses a local greedy option"], "Map splits work into chunks processed in parallel.", "Distributed Concepts"),
+    q("MapReduce's Reduce phase primarily does what?", "Aggregates intermediate results", ["Applies a pixel filter to one image only", "Creates locks", "Runs binary search"], "Reduce combines mapped outputs into final results.", "Distributed Concepts"),
+    q("Which statement about shared memory vs message passing is most accurate?", "Shared memory can be faster locally, while message passing fits distributed nodes", ["Message passing always shares one address space", "Shared memory never needs synchronization", "Both are exactly the same"], "This captures the key tradeoff between speed and distributed scalability.", "Model Comparison"),
+    q("Which statement about data and task parallelism is most accurate?", "Data parallelism repeats one operation over data; task parallelism runs distinct tasks", ["They are identical terms", "Data parallelism means no data exists", "Task parallelism means only one task runs"], "This is the cleanest distinction.", "Model Comparison"),
+    q("Which choice is most likely to create a race condition?", "Two threads writing the same shared variable without synchronization", ["Binary search on a read-only sorted array", "A process receiving a message", "A linear objective function"], "Concurrent unsynchronized shared writes are the classic race-condition setup.", "Synchronization"),
+    q("Which choice is most likely to create communication overhead?", "Processes frequently exchange large messages across a network", ["A thread reads a local variable once", "An algorithm uses O(1) space", "A direct array access"], "Network message exchange costs time.", "Performance"),
+    q("Which choice best explains why increasing processors may not improve performance proportionally?", "Some work is serial and coordination adds overhead", ["All parallel programs are automatically perfect", "Big-O always becomes O(1)", "Memory disappears"], "Real speedup is limited by serial portions and overhead.", "Performance"),
+    q("A program divides tasks into extremely small pieces, causing scheduling and communication to dominate. What is the issue?", "Fine-grained overhead", ["Perfect coarse-grained balance", "No parallelism possible", "Big-Theta notation"], "Too-small work units can cost more to manage than execute.", "Granularity"),
+    q("A program divides work into large independent frames for rendering. What granularity is this?", "Coarse-grained", ["Fine-grained every instruction", "Constant-space only", "No workload"], "Large independent chunks are coarse-grained.", "Granularity"),
+    q("Which model fits a multi-core CPU where threads share a global memory space?", "Shared-memory programming", ["Message passing across clusters only", "Grid computing only", "Linear programming"], "One machine with shared memory and multiple cores is the shared-memory setting.", "Shared Memory"),
+    q("Which model fits a networked cluster where each node has its own local memory?", "Message-passing programming", ["Shared-memory only", "O(1) only", "Greedy method only"], "Separate local memories and network communication point to message passing.", "Message Passing"),
+    q("Which phrase is the clearest sign of SIMD?", "One instruction applied to many data values", ["Many instructions on no data", "One thread waits for one lock", "A linear constraint is optimized"], "SIMD expands to Single Instruction, Multiple Data.", "Taxonomy"),
+    q("Which phrase is the clearest sign of MIMD?", "Different instructions operating on different data streams", ["One instruction and one data stream", "A single direct array access", "A square matrix allocation"], "MIMD expands to Multiple Instruction, Multiple Data.", "Taxonomy")
+  ]
+};
+
+let activeSet = "A";
+let activeQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let misses = [];
+let currentOptions = [];
+
+function showSection(id, el) {
+  document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
+  document.getElementById("section-" + id).classList.add("active");
+  el.classList.add("active");
+}
+
+function shuffle(items) {
+  return [...items].sort(() => Math.random() - 0.5);
+}
+
+function renderAlgorithms() {
+  document.getElementById("algorithm-cards").innerHTML = algorithms.map(item => `
+    <article class="card">
+      <h3>${item[0]}</h3>
+      <p>${item[1]}</p>
+      <ul><li><span class="dot"></span><span>${item[2]}</span></li></ul>
+    </article>
+  `).join("");
+}
+
+function renderDiagrams() {
+  document.getElementById("diagram-list").innerHTML = diagrams.map(diagram => `
+    <article class="diagram-panel">
+      <div class="diagram-head">
+        <div>
+          <h3>${diagram[0]}</h3>
+          <p>${diagram[1]}</p>
+        </div>
+        <span class="pill">${diagram[2]}</span>
+      </div>
+      <div class="phase-row">
+        ${diagram[3].map((step, index) => `
+          <div class="phase-step"><small>${String(index + 1).padStart(2, "0")}</small><strong>${step}</strong></div>
+          ${index < diagram[3].length - 1 ? '<span class="phase-arrow">-&gt;</span>' : ''}
+        `).join("")}
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderQuizPicker() {
+  const labels = {
+    A: ["Set A", "Foundations and definitions"],
+    B: ["Set B", "Real-time scenarios"],
+    C: ["Set C", "Traps and exam-style items"]
+  };
+  document.getElementById("quiz-picker").innerHTML = Object.keys(sets).map(key => `
+    <button class="set-btn ${key === activeSet ? "active" : ""}" onclick="startSet('${key}')">
+      <strong>${labels[key][0]}</strong>
+      <span>${sets[key].length} questions / ${labels[key][1]}</span>
+    </button>
+  `).join("");
+}
+
+function startSet(setName) {
+  activeSet = setName;
+  activeQuestions = shuffle(sets[setName]);
+  currentIndex = 0;
+  score = 0;
+  answered = false;
+  misses = [];
+  document.getElementById("quiz-run").style.display = "block";
+  document.getElementById("quiz-result").style.display = "none";
+  renderQuizPicker();
+  renderQuestion();
+}
+
+function buildOptions(question) {
+  return shuffle([question.answer, ...question.wrong]).map(text => ({
+    text,
+    correct: text === question.answer
+  }));
+}
+
+function renderQuestion() {
+  if (currentIndex >= activeQuestions.length) {
+    showResult();
+    return;
+  }
+  const question = activeQuestions[currentIndex];
+  currentOptions = buildOptions(question);
+  answered = false;
+  document.getElementById("quiz-progress").style.width = `${Math.round((currentIndex / activeQuestions.length) * 100)}%`;
+  document.getElementById("quiz-label").textContent = `Set ${activeSet} / Question ${currentIndex + 1} of ${activeQuestions.length}`;
+  document.getElementById("quiz-score").textContent = `Score: ${score}`;
+  document.getElementById("quiz-tag").textContent = question.tag;
+  document.getElementById("quiz-question").textContent = question.prompt;
+  document.getElementById("quiz-explain").style.display = "none";
+  document.getElementById("quiz-explain").className = "explain";
+  document.getElementById("next-btn").disabled = true;
+  document.getElementById("next-btn").textContent = currentIndex === activeQuestions.length - 1 ? "Finish" : "Next";
+  document.getElementById("quiz-options").innerHTML = currentOptions.map((option, index) => `
+    <button class="option" onclick="answerQuestion(${index})">
+      <span class="letter">${String.fromCharCode(65 + index)}</span>
+      <span>${option.text}</span>
+    </button>
+  `).join("");
+}
+
+function answerQuestion(index) {
+  if (answered) return;
+  answered = true;
+  const question = activeQuestions[currentIndex];
+  const chosen = currentOptions[index];
+  const buttons = document.querySelectorAll(".option");
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+    if (currentOptions[i].correct) button.classList.add("correct");
+    if (i === index && !currentOptions[i].correct) button.classList.add("wrong");
+  });
+  if (chosen.correct) score++;
+  else misses.push({ question, chosen: chosen.text });
+  const explain = document.getElementById("quiz-explain");
+  explain.style.display = "block";
+  explain.className = `explain ${chosen.correct ? "" : "wrong"}`;
+  explain.innerHTML = `<b>${chosen.correct ? "Correct." : "Incorrect."}</b> Correct answer: <b>${question.answer}</b><br>${question.explanation}`;
+  document.getElementById("quiz-score").textContent = `Score: ${score}`;
+  document.getElementById("next-btn").disabled = false;
+}
+
+function nextQuestion() {
+  if (!answered) return;
+  currentIndex++;
+  renderQuestion();
+}
+
+function restartSet() {
+  startSet(activeSet);
+}
+
+function showResult() {
+  document.getElementById("quiz-run").style.display = "none";
+  document.getElementById("quiz-result").style.display = "block";
+  document.getElementById("quiz-progress").style.width = "100%";
+  const pct = Math.round((score / activeQuestions.length) * 100);
+  document.getElementById("result-score").textContent = `${score} / ${activeQuestions.length} (${pct}%)`;
+  let message = "Review the missed explanations, then retake the set.";
+  if (pct >= 90) message = "Excellent. You are ready for tricky wording.";
+  else if (pct >= 75) message = "Good score. Tighten the traps you missed.";
+  else if (pct >= 60) message = "Solid start. Study the guide, then retake this set.";
+  document.getElementById("result-message").textContent = message;
+  document.getElementById("miss-list").innerHTML = misses.slice(0, 15).map(item => `
+    <div class="miss-item">
+      <strong>${item.question.prompt}</strong>
+      <span>Your answer: ${item.chosen}<br>Correct answer: ${item.question.answer}<br>${item.question.explanation}</span>
+    </div>
+  `).join("") || `<div class="miss-item"><strong>No misses</strong><span>That was clean.</span></div>`;
+}
+
+function init() {
+  renderAlgorithms();
+  renderDiagrams();
+  renderQuizPicker();
+  startSet("A");
+  document.getElementById("quiz-total").textContent = `${sets.A.length + sets.B.length + sets.C.length} MCQ`;
+}
+
+init();
+</script>
+</body>
+</html>
